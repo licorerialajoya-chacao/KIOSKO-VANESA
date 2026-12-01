@@ -10,19 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
   <style>
@@ -39,30 +26,23 @@
     #qr-reader { border: none !important; background: #111827; }
     #qr-reader video { width: 100% !important; height: 100% !important; object-fit: cover !important; border-radius: 1rem; }
     #qr-reader__scan_region img { display: none !important; }
-
     @keyframes indeterminate {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(300%); }
     }
     .animate-sync-bar { animation: indeterminate 1.2s infinite ease-in-out; }
     .pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen bg-[#F8F9FA] text-[#111827]">
 
   <div class="min-h-screen flex bg-white lg:bg-[#F8F9FA]">
 
-    <!-- SIDEBAR FIJO SOLO PC -->
+    <!-- SIDEBAR FIJO (PC) -->
     <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-[#E5E7EB] z-30">
       <div class="px-5 py-5 border-b border-[#E5E7EB]">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-[#FCD34D] text-[#111827] flex items-center justify-center font-extrabold text-sm shrink-0">
-            POS
-          </div>
+          <div class="w-10 h-10 rounded-2xl bg-[#FCD34D] text-[#111827] flex items-center justify-center font-extrabold text-sm shrink-0">POS</div>
           <div class="min-w-0">
             <p id="sidebar-business-name" class="text-sm font-extrabold text-[#111827] truncate">KIOSKO VANESA</p>
             <p class="text-[11px] font-semibold flex items-center gap-1.5 text-[#065F46]">
@@ -75,41 +55,18 @@
 
       <nav class="flex-1 p-3 space-y-1.5">
         <button data-nav="ventas" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-[#FCD34D] text-[#111827] transition">
-          <span class="flex items-center gap-3">
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
-            </svg>
-            <span>Caja / Ventas</span>
-          </span>
+          <span>Caja / Ventas</span>
           <span data-badge="cart" class="hidden min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#111827] text-white text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
-
         <button data-nav="inventario" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition">
-          <span class="flex items-center gap-3">
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
-            </svg>
-            <span>Inventario</span>
-          </span>
+          <span>Inventario</span>
           <span data-badge="low-stock" class="hidden min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#991B1B] text-white text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
-
         <button data-nav="escaner" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition">
-          <span class="flex items-center gap-3">
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
-            </svg>
-            <span>Escáner QR / Cámara</span>
-          </span>
+          <span>Escáner QR / Cámara</span>
         </button>
-
         <button data-nav="historial" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition">
-          <span class="flex items-center gap-3">
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
-            </svg>
-            <span>Historial</span>
-          </span>
+          <span>Historial</span>
         </button>
       </nav>
 
@@ -119,7 +76,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"></span>
             <span class="text-xs font-bold text-[#111827]">Pistola USB / QR Lista</span>
           </div>
-          <p class="text-[11px] text-[#6B7280] leading-snug">Escanea cualquier producto directamente sin hacer clic en el buscador.</p>
+          <p class="text-[11px] text-[#6B7280] leading-snug">Escanea productos directamente sin hacer clic en el buscador.</p>
         </div>
       </div>
     </aside>
@@ -127,7 +84,7 @@
     <!-- CONTENEDOR PRINCIPAL -->
     <div class="flex-1 flex flex-col min-w-0 lg:pl-64 bg-white lg:bg-[#F8F9FA]">
 
-      <!-- BARRA SUPERIOR FIJA -->
+      <!-- HEADER -->
       <header class="sticky top-0 z-20 bg-white border-b border-[#E5E7EB]">
         <div class="px-4 lg:px-6 py-3 flex items-center justify-between gap-2">
           <div class="min-w-0 flex-1">
@@ -136,14 +93,12 @@
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
-            <button id="btn-open-rate" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-[#FEF3C7] border border-[#F59E0B]/50 hover:bg-[#FCD34D] transition text-[#111827] cursor-pointer" title="Editar tasa de cambio">
+            <button id="btn-open-rate" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-[#FEF3C7] border border-[#F59E0B]/50 hover:bg-[#FCD34D] transition text-[#111827] cursor-pointer">
               <span id="header-rate-text" class="font-mono-num text-xs font-bold whitespace-nowrap">Tasa: 45,00 Bs/$</span>
-              <svg class="w-3.5 h-3.5 opacity-75 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487z"/>
-              </svg>
+              <span class="text-xs opacity-70">✎</span>
             </button>
 
-            <button id="btn-refresh" type="button" class="h-10 px-3 rounded-xl flex items-center justify-center gap-2 text-[#111827] bg-[#F8F9FA] border border-[#E5E7EB] hover:bg-[#F3F4F6] transition" title="Actualizar datos">
+            <button id="btn-refresh" type="button" class="h-10 px-3 rounded-xl flex items-center justify-center gap-2 text-[#111827] bg-[#F8F9FA] border border-[#E5E7EB] hover:bg-[#F3F4F6] transition" title="Actualizar">
               <svg id="icon-refresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
               </svg>
@@ -151,7 +106,6 @@
             </button>
           </div>
         </div>
-
         <div id="sync-progress-bar" class="hidden h-[3px] w-full bg-[#FEF3C7] overflow-hidden">
           <div class="h-full w-1/3 bg-[#FBBF24] animate-sync-bar"></div>
         </div>
@@ -160,28 +114,22 @@
       <!-- TOASTS -->
       <div id="toast-container" class="fixed top-20 left-1/2 lg:left-auto lg:right-6 -translate-x-1/2 lg:translate-x-0 z-50 w-[calc(100%-2rem)] max-w-[420px] pointer-events-none flex flex-col gap-2"></div>
 
-      <!-- CONTENIDO PRINCIPAL (VISIBLE DESDE EL SEGUNDO 0) -->
+      <!-- CONTENIDO -->
       <main class="flex-1 flex flex-col">
 
         <!-- PESTAÑA 1: CAJA / VENTAS -->
         <section id="tab-ventas" class="flex-1 p-4 lg:p-6 pb-[230px] lg:pb-6">
           <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-            <!-- IZQUIERDA: BUSCADOR + ESCANEAR + CATÁLOGO -->
+            <!-- IZQUIERDA -->
             <div class="lg:col-span-7 xl:col-span-8 space-y-4">
               <div class="flex flex-col sm:flex-row gap-2.5">
                 <div class="relative flex-1">
-                  <svg class="w-5 h-5 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                  </svg>
-                  <input id="ventas-search-input" type="text" autocomplete="off" placeholder="Buscar producto o escanear con pistola USB..." class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-[#F8F9FA] lg:bg-white border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm text-[#111827] placeholder-[#6B7280] transition" />
+                  <input id="ventas-search-input" type="text" autocomplete="off" placeholder="Buscar producto o escanear con pistola USB..." class="w-full pl-4 pr-10 py-3.5 rounded-2xl bg-[#F8F9FA] lg:bg-white border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm text-[#111827] placeholder-[#6B7280] transition" />
                   <button id="btn-clear-ventas-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#E5E7EB]">✕</button>
                 </div>
 
-                <button id="btn-ventas-scan" type="button" class="py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] active:scale-[0.99] transition text-[#111827] font-bold text-sm flex items-center justify-center gap-2 shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
-                  </svg>
+                <button id="btn-ventas-scan" type="button" class="py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] transition text-[#111827] font-bold text-sm flex items-center justify-center gap-2 shrink-0">
                   <span>ESCANEAR QR</span>
                 </button>
               </div>
@@ -197,7 +145,7 @@
               </div>
             </div>
 
-            <!-- DERECHA: CARRITO + TOTAL -->
+            <!-- DERECHA: CARRITO -->
             <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20">
               <div class="lg:bg-white lg:border lg:border-[#E5E7EB] lg:rounded-3xl lg:flex lg:flex-col lg:max-h-[calc(100vh-6.5rem)] overflow-hidden">
                 <div class="flex items-center justify-between pt-1 lg:px-5 lg:py-4 lg:border-b lg:border-[#E5E7EB]">
@@ -207,7 +155,7 @@
 
                 <div id="cart-list" class="mt-3 lg:mt-0 lg:p-4 space-y-2.5 lg:flex-1 lg:overflow-y-auto"></div>
 
-                <div class="fixed bottom-[68px] left-0 right-0 z-20 lg:static lg:z-auto bg-[#F8F9FA] border-t border-[#E5E7EB] px-4 lg:px-5 py-3.5 lg:py-4 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] lg:shadow-none">
+                <div class="fixed bottom-[68px] left-0 right-0 z-20 lg:static lg:z-auto bg-[#F8F9FA] border-t border-[#E5E7EB] px-4 lg:px-5 py-3.5 lg:py-4">
                   <div class="flex items-end justify-between mb-3 gap-2">
                     <div>
                       <p class="text-[11px] font-bold tracking-wider uppercase text-[#6B7280]">Total a cobrar</p>
@@ -218,8 +166,8 @@
                       <p id="cart-total-bs" class="font-mono-num text-lg font-bold text-[#111827] leading-tight">Bs. 0,00</p>
                     </div>
                   </div>
-                  <button id="btn-open-checkout" type="button" disabled class="w-full py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] disabled:bg-[#E5E7EB] disabled:text-[#6B7280] disabled:cursor-not-allowed text-[#111827] font-bold text-base flex items-center justify-center gap-2 transition">
-                    <span>COBRAR</span>
+                  <button id="btn-open-checkout" type="button" disabled class="w-full py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] disabled:bg-[#E5E7EB] disabled:text-[#6B7280] disabled:cursor-not-allowed text-[#111827] font-bold text-base transition">
+                    COBRAR
                   </button>
                 </div>
               </div>
@@ -233,22 +181,15 @@
           <div class="max-w-[1400px] mx-auto space-y-4">
             <div class="flex flex-col md:flex-row md:items-center gap-3">
               <div class="relative flex-1">
-                <svg class="w-5 h-5 text-[#6B7280] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                </svg>
-                <input id="inv-search-input" type="text" autocomplete="off" placeholder="Buscar en inventario por nombre o código..." class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-[#F8F9FA] lg:bg-white border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm text-[#111827] placeholder-[#6B7280] transition" />
+                <input id="inv-search-input" type="text" autocomplete="off" placeholder="Buscar en inventario por nombre o código..." class="w-full pl-4 pr-10 py-3.5 rounded-2xl bg-[#F8F9FA] lg:bg-white border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm text-[#111827] placeholder-[#6B7280] transition" />
                 <button id="btn-clear-inv-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#E5E7EB]">✕</button>
               </div>
-
               <div class="flex items-center gap-2 flex-wrap">
-                <button id="btn-filter-all" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border transition bg-[#FCD34D] border-[#FCD34D] text-[#111827]">Todos (0)</button>
-                <button id="btn-filter-low" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition bg-white border-[#E5E7EB] text-[#111827]">Stock bajo (0)</button>
-                <button id="btn-new-product" type="button" class="w-full sm:w-auto py-3 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] text-[#111827] font-bold text-sm flex items-center justify-center gap-2 transition">
-                  <span>+ NUEVO PRODUCTO</span>
-                </button>
+                <button id="btn-filter-all" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-[#FCD34D] border-[#FCD34D] text-[#111827]">Todos (0)</button>
+                <button id="btn-filter-low" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-white border-[#E5E7EB] text-[#111827]">Stock bajo (0)</button>
+                <button id="btn-new-product" type="button" class="w-full sm:w-auto py-3 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] text-[#111827] font-bold text-sm transition">+ NUEVO PRODUCTO</button>
               </div>
             </div>
-
             <div id="inventario-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
           </div>
         </section>
@@ -259,7 +200,6 @@
             <div id="scanner-form-banner" class="hidden px-4 py-3 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] text-xs font-semibold">
               Escaneando código QR para rellenar el formulario del producto.
             </div>
-
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-7 bg-white border border-[#E5E7EB] rounded-3xl p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2">
@@ -268,7 +208,6 @@
                   </select>
                   <button id="btn-toggle-camera" type="button" class="px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] hover:bg-[#F3F4F6] text-xs font-bold text-[#111827] shrink-0">Reiniciar</button>
                 </div>
-
                 <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#111827] flex items-center justify-center">
                   <div id="qr-reader" class="w-full h-full"></div>
                   <div id="scanner-placeholder" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-[#111827]/95">
@@ -283,11 +222,11 @@
                 <div class="bg-white border border-[#E5E7EB] rounded-3xl p-4 space-y-3">
                   <p class="text-xs font-bold uppercase tracking-wider text-[#6B7280]">Modo del escáner</p>
                   <div class="grid grid-cols-2 gap-2.5">
-                    <button id="btn-mode-sell" type="button" class="p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] text-[#111827] flex flex-col items-center gap-1 transition">
+                    <button id="btn-mode-sell" type="button" class="p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] text-[#111827] flex flex-col items-center gap-1">
                       <span class="font-bold text-sm">Buscar / Vender</span>
                       <span class="text-[11px] opacity-75">Agrega al carrito</span>
                     </button>
-                    <button id="btn-mode-add" type="button" class="p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] text-[#111827] flex flex-col items-center gap-1 transition">
+                    <button id="btn-mode-add" type="button" class="p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] text-[#111827] flex flex-col items-center gap-1">
                       <span class="font-bold text-sm">Agregar Nuevo</span>
                       <span class="text-[11px] opacity-75">Crea producto</span>
                     </button>
@@ -314,8 +253,8 @@
         <section id="tab-historial" class="hidden flex-1 p-4 lg:p-6 pb-24 lg:pb-8">
           <div class="max-w-5xl mx-auto space-y-4">
             <div class="p-1 rounded-2xl bg-white border border-[#E5E7EB] grid grid-cols-2 gap-1 max-w-md">
-              <button id="btn-subtab-ventas" type="button" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D] text-[#111827] transition">Ventas (0)</button>
-              <button id="btn-subtab-movimientos" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280] hover:text-[#111827] transition">Movimientos (0)</button>
+              <button id="btn-subtab-ventas" type="button" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D] text-[#111827]">Ventas (0)</button>
+              <button id="btn-subtab-movimientos" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]">Movimientos (0)</button>
             </div>
             <div id="history-ventas-view" class="space-y-4"></div>
             <div id="history-movimientos-view" class="hidden space-y-3"></div>
@@ -324,44 +263,29 @@
 
       </main>
 
-      <!-- BARRA INFERIOR SOLO MÓVIL -->
+      <!-- BARRA INFERIOR (MÓVIL) -->
       <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-[#E5E7EB] pb-safe">
         <div class="grid grid-cols-4 px-1 pt-1.5 pb-1">
           <button data-nav="ventas" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#111827]">
             <div class="relative px-4 py-1 rounded-full nav-pill bg-[#FCD34D]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/>
-              </svg>
+              <span class="text-sm font-bold">🛒</span>
               <span data-badge="cart" class="hidden absolute -top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#111827] text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </div>
             <span class="text-[11px] font-bold nav-label">Ventas</span>
           </button>
-
           <button data-nav="inventario" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#6B7280]">
             <div class="relative px-4 py-1 rounded-full nav-pill">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
-              </svg>
+              <span class="text-sm font-bold">📦</span>
               <span data-badge="low-stock" class="hidden absolute -top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#991B1B] text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </div>
             <span class="text-[11px] font-medium nav-label">Inventario</span>
           </button>
-
           <button data-nav="escaner" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#6B7280]">
-            <div class="relative px-4 py-1 rounded-full nav-pill">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/>
-              </svg>
-            </div>
+            <div class="relative px-4 py-1 rounded-full nav-pill"><span class="text-sm font-bold">📷</span></div>
             <span class="text-[11px] font-medium nav-label">Escáner</span>
           </button>
-
           <button data-nav="historial" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#6B7280]">
-            <div class="relative px-4 py-1 rounded-full nav-pill">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
-              </svg>
-            </div>
+            <div class="relative px-4 py-1 rounded-full nav-pill"><span class="text-sm font-bold">📋</span></div>
             <span class="text-[11px] font-medium nav-label">Historial</span>
           </button>
         </div>
@@ -384,12 +308,12 @@
         <input id="input-rate" type="number" step="0.01" min="0.01" class="w-full px-3.5 py-3 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none font-mono-num text-base font-bold text-[#111827]" />
       </div>
       <div class="px-3.5 py-2.5 rounded-xl bg-[#FEF3C7]/60 border border-[#FCD34D] flex items-center justify-between text-xs">
-        <span class="text-[#111827]">Referencia ($10.00):</span>
-        <span id="rate-preview-bs" class="font-mono-num font-bold text-[#111827]">Bs. 450,00</span>
+        <span>Referencia ($10.00):</span>
+        <span id="rate-preview-bs" class="font-mono-num font-bold">Bs. 450,00</span>
       </div>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button data-close-modal="modal-rate" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold text-[#111827] hover:bg-[#F8F9FA]">Cancelar</button>
-        <button id="btn-save-rate" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold text-[#111827] flex items-center justify-center gap-2"><span>Guardar</span></button>
+        <button data-close-modal="modal-rate" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cancelar</button>
+        <button id="btn-save-rate" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold flex items-center justify-center gap-2"><span>Guardar</span></button>
       </div>
     </div>
   </div>
@@ -436,18 +360,15 @@
             <button id="btn-scan-for-form" type="button" class="px-3.5 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-[#111827] font-bold text-xs shrink-0">Cámara</button>
           </div>
         </div>
-
         <div>
           <label for="prod-nombre" class="block text-xs font-bold text-[#111827] mb-1">Nombre del producto *</label>
           <input id="prod-nombre" type="text" required placeholder="Ej: Harina de Maíz 1Kg" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm" />
         </div>
-
         <div>
           <label for="prod-precio" class="block text-xs font-bold text-[#111827] mb-1">Precio en USD ($) *</label>
           <input id="prod-precio" type="number" step="0.01" min="0" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm font-mono-num" />
           <p id="prod-precio-bs-preview" class="text-[11px] font-mono-num font-semibold text-[#6B7280] mt-1">Equivalente: Bs. 0,00</p>
         </div>
-
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="prod-stock" class="block text-xs font-bold text-[#111827] mb-1">Stock inicial *</label>
@@ -463,9 +384,7 @@
           <div class="flex items-center gap-3">
             <div class="w-16 h-16 rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex items-center justify-center shrink-0">
               <img id="prod-photo-preview" src="" alt="Vista previa" class="hidden w-full h-full object-cover" />
-              <svg id="prod-photo-placeholder" class="w-7 h-7 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909"/>
-              </svg>
+              <span id="prod-photo-placeholder" class="text-xl text-[#9CA3AF]">🖼️</span>
             </div>
             <div class="min-w-0 flex-1">
               <p class="text-xs font-bold text-[#111827]">Foto del producto</p>
@@ -473,13 +392,12 @@
               <span id="prod-photo-ready-badge" class="hidden inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[10px] font-bold">✓ Lista</span>
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer py-2 px-3 rounded-xl bg-white border border-[#E5E7EB] hover:bg-[#F3F4F6] text-xs font-semibold text-[#111827] text-center">
+            <label class="cursor-pointer py-2 px-3 rounded-xl bg-white border border-[#E5E7EB] hover:bg-[#F3F4F6] text-xs font-semibold text-center">
               Subir / Galería
               <input id="input-photo-gallery" type="file" accept="image/*" class="hidden" />
             </label>
-            <label class="cursor-pointer py-2 px-3 rounded-xl bg-white border border-[#E5E7EB] hover:bg-[#F3F4F6] text-xs font-semibold text-[#111827] text-center">
+            <label class="cursor-pointer py-2 px-3 rounded-xl bg-white border border-[#E5E7EB] hover:bg-[#F3F4F6] text-xs font-semibold text-center">
               Tomar foto
               <input id="input-photo-camera" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
@@ -488,8 +406,8 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button data-close-modal="modal-product" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold text-[#111827] hover:bg-[#F8F9FA]">Cancelar</button>
-          <button id="btn-save-product" type="submit" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold text-[#111827] flex items-center justify-center gap-2"><span>Guardar</span></button>
+          <button data-close-modal="modal-product" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cancelar</button>
+          <button id="btn-save-product" type="submit" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold flex items-center justify-center gap-2"><span>Guardar</span></button>
         </div>
       </form>
     </div>
@@ -505,20 +423,20 @@
         <button data-close-modal="modal-stock" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#F8F9FA]">✕</button>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <button id="btn-stock-type-entrada" type="button" class="py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold text-[#111827]">Entrada (+)</button>
-        <button id="btn-stock-type-ajuste" type="button" class="py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold text-[#111827]">Ajuste (+/-)</button>
+        <button id="btn-stock-type-entrada" type="button" class="py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold">Entrada (+)</button>
+        <button id="btn-stock-type-ajuste" type="button" class="py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold">Ajuste (+/-)</button>
       </div>
       <div id="stock-sign-row" class="hidden grid grid-cols-2 gap-2">
-        <button id="btn-stock-sign-plus" type="button" class="py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold text-[#111827]">Sumar (+)</button>
-        <button id="btn-stock-sign-minus" type="button" class="py-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold text-[#111827]">Restar (-)</button>
+        <button id="btn-stock-sign-plus" type="button" class="py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold">Sumar (+)</button>
+        <button id="btn-stock-sign-minus" type="button" class="py-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold">Restar (-)</button>
       </div>
       <div class="space-y-3">
         <div>
-          <label for="input-stock-qty" class="block text-xs font-bold text-[#111827] mb-1">Cantidad</label>
+          <label for="input-stock-qty" class="block text-xs font-bold mb-1">Cantidad</label>
           <input id="input-stock-qty" type="number" min="1" value="1" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none font-mono-num text-sm font-bold" />
         </div>
         <div>
-          <label for="input-stock-nota" class="block text-xs font-bold text-[#111827] mb-1">Nota (opcional)</label>
+          <label for="input-stock-nota" class="block text-xs font-bold mb-1">Nota (opcional)</label>
           <input id="input-stock-nota" type="text" placeholder="Ej: Compra proveedor, merma..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm" />
         </div>
       </div>
@@ -527,8 +445,8 @@
         <span id="stock-projected-text" class="font-mono-num font-bold text-[#065F46]">0 uds</span>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
-        <button data-close-modal="modal-stock" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold text-[#111827] hover:bg-[#F8F9FA]">Cancelar</button>
-        <button id="btn-confirm-stock" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold text-[#111827] flex items-center justify-center gap-2"><span>Aplicar</span></button>
+        <button data-close-modal="modal-stock" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cancelar</button>
+        <button id="btn-confirm-stock" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold flex items-center justify-center gap-2"><span>Aplicar</span></button>
       </div>
     </div>
   </div>
@@ -538,7 +456,7 @@
       <h3 class="text-lg font-extrabold text-[#111827]">Eliminar producto</h3>
       <p id="delete-modal-msg" class="text-sm text-[#6B7280]"></p>
       <div class="grid grid-cols-2 gap-2.5">
-        <button data-close-modal="modal-delete" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold text-[#111827] hover:bg-[#F8F9FA]">Cancelar</button>
+        <button data-close-modal="modal-delete" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cancelar</button>
         <button id="btn-confirm-delete" type="button" class="py-3 rounded-xl bg-[#991B1B] hover:bg-[#7F1D1D] text-sm font-bold text-white flex items-center justify-center gap-2"><span>Eliminar</span></button>
       </div>
     </div>
@@ -549,15 +467,15 @@
       <h3 class="text-lg font-extrabold text-[#111827]">Producto no encontrado</h3>
       <p id="unmatched-modal-msg" class="text-sm text-[#6B7280]"></p>
       <div class="grid grid-cols-2 gap-2.5">
-        <button data-close-modal="modal-unmatched" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold text-[#111827] hover:bg-[#F8F9FA]">Cerrar</button>
-        <button id="btn-create-unmatched" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold text-[#111827]">Crear producto</button>
+        <button data-close-modal="modal-unmatched" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cerrar</button>
+        <button id="btn-create-unmatched" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold">Crear producto</button>
       </div>
     </div>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwuU__MIggpOxNXcDe90vk_E-LY3xUDlLx4rRpPg7igDU2EKorLWSV_m-ukjwhFw7RhtQ/exec';
-    const CACHE_KEY = 'pos_kiosko_cache_v2';
+    const CACHE_KEY = 'pos_kiosko_cache_v3';
     const POLL_INTERVAL_MS = 12000;
     const FETCH_TIMEOUT_MS = 12000;
     const PAYMENT_METHODS = ['Efectivo $', 'Pago Móvil / Bs.', 'Punto de Venta', 'Pago Mixto'];
@@ -579,18 +497,15 @@
       isWriting: false,
       isLoadingMovimientos: false,
       selectedPaymentMethod: PAYMENT_METHODS[0],
-
       editingProduct: false,
       formFotoUrl: '',
       formFotoBase64: '',
       pendingFormDraftForScan: null,
-
       activeStockProduct: null,
       stockAdjType: 'Entrada',
       stockAdjSubtract: false,
       activeDeleteProduct: null,
       unmatchedCode: null,
-
       html5QrCode: null,
       scannerRunning: false,
       cameras: [],
@@ -599,7 +514,6 @@
       lastScanTime: 0,
     };
 
-    // ==================== CACHÉ LOCAL Y DEDUPLICACIÓN ====================
     function deduplicateInventory(list) {
       const map = new Map();
       for (const p of list) {
@@ -611,26 +525,20 @@
 
     function saveCache() {
       try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify({
-          config: state.config,
-          inventario: state.inventario,
-          ventas: state.ventas
-        }));
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ config: state.config, inventario: state.inventario, ventas: state.ventas }));
       } catch {}
     }
 
     function loadCache() {
       try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.config) state.config = parsed.config;
+        const parsed = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (!parsed) return;
+        if (parsed.config) state.config = parsed.config;
         if (Array.isArray(parsed.inventario)) state.inventario = deduplicateInventory(parsed.inventario);
         if (Array.isArray(parsed.ventas)) state.ventas = parsed.ventas;
       } catch {}
     }
 
-    // ==================== SONIDO BEEP ====================
     function playBeep(success = true) {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -642,63 +550,11 @@
         osc.frequency.value = success ? 980 : 320;
         gain.gain.setValueAtTime(0.08, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (success ? 0.1 : 0.2));
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + (success ? 0.1 : 0.2));
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + (success ? 0.1 : 0.2));
       } catch {}
     }
 
-    // ==================== PISTOLA USB / BLUETOOTH ====================
-    let gunBuffer = '';
-    let gunLastKeyTime = 0;
-
-    function isAnyModalOpen() {
-      return ['modal-rate', 'modal-checkout', 'modal-product', 'modal-stock', 'modal-delete', 'modal-unmatched']
-        .some(id => { const el = $(id); return el && !el.classList.contains('hidden'); });
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (isAnyModalOpen()) return;
-      const activeEl = document.activeElement;
-      if (activeEl && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName)) return;
-
-      const now = Date.now();
-      if (now - gunLastKeyTime > 120) gunBuffer = '';
-      gunLastKeyTime = now;
-
-      if (e.key === 'Enter') {
-        const scanned = gunBuffer.trim();
-        gunBuffer = '';
-        if (scanned.length >= 3) {
-          e.preventDefault();
-          handleGunScan(scanned);
-        }
-        return;
-      }
-      if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) gunBuffer += e.key;
-    });
-
-    function handleGunScan(code) {
-      if (state.currentTab === 'escaner') return handleScannedCode(code);
-      const found = state.inventario.find(p => p.codigo.toLowerCase() === code.toLowerCase());
-
-      if (state.currentTab === 'ventas') {
-        if (found) { playBeep(true); addToCart(found, true); }
-        else {
-          playBeep(false);
-          state.unmatchedCode = code;
-          $('unmatched-modal-msg').textContent = `El código "${code}" no existe en tu inventario. ¿Deseas registrarlo ahora?`;
-          openModal('modal-unmatched');
-        }
-      } else if (state.currentTab === 'inventario') {
-        playBeep(true);
-        if (found) { openProductModal(found, true); showToast(`Encontrado: ${found.nombre}`, 'info'); }
-        else openProductModal({ codigo: code, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false);
-      }
-    }
-
-    // ==================== UTILIDADES ====================
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
     }
@@ -708,17 +564,17 @@
       return Number.isNaN(parsed) ? fallback : parsed;
     }
     function toInt(val, fallback = 0) { return Math.round(toNumber(val, fallback)); }
-    function formatUsd(amount) { return '$' + Number(amount || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-    function formatBs(amount) { return 'Bs. ' + Number(amount || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-    function formatRatePlain(rate) { return Number(rate || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs/$'; }
+    function formatUsd(n) { return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function formatBs(n) { return 'Bs. ' + Number(n || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function formatRatePlain(r) { return Number(r || 0).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Bs/$'; }
 
     function normalizeImageUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
       if (!url) return '';
-      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (fileMatch) return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w600`;
-      const openMatch = url.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
-      if (openMatch) return `https://drive.google.com/thumbnail?id=${openMatch[1]}&sz=w600`;
+      const m1 = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1) return `https://drive.google.com/thumbnail?id=${m1[1]}&sz=w600`;
+      const m2 = url.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+      if (m2) return `https://drive.google.com/thumbnail?id=${m2[1]}&sz=w600`;
       return url;
     }
 
@@ -730,24 +586,21 @@
         error: 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]',
         info: 'bg-[#EFF6FF] text-[#1E40AF] border-[#BFDBFE]',
       };
-      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-sm font-semibold flex items-center gap-2.5 transition-all duration-200 ${styles[type] || styles.success}`;
-      el.innerHTML = `<span class="w-5 h-5 rounded-full border border-current flex items-center justify-center text-xs font-extrabold shrink-0 ${type === 'success' ? 'text-[#FCD34D]' : ''}">${type === 'success' ? '✓' : type === 'error' ? '!' : 'i'}</span><span class="flex-1">${escapeHtml(message)}</span>`;
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-sm font-semibold flex items-center gap-2.5 ${styles[type] || styles.success}`;
+      el.innerHTML = `<span class="flex-1">${escapeHtml(message)}</span>`;
       el.addEventListener('click', () => el.remove());
       container.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2800);
+      setTimeout(() => el.remove(), 2800);
     }
 
     function setButtonLoading(btn, loading, defaultText) {
       if (!btn) return;
       btn.disabled = loading;
-      btn.innerHTML = loading
-        ? `<span class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span><span>Guardando...</span>`
-        : `<span>${escapeHtml(defaultText)}</span>`;
+      btn.innerHTML = loading ? `<span>Guardando...</span>` : `<span>${escapeHtml(defaultText)}</span>`;
     }
 
     function setSyncStatus(mode) {
-      const dot = $('sync-status-dot');
-      const text = $('sync-status-text');
+      const dot = $('sync-status-dot'), text = $('sync-status-text');
       if (!dot || !text) return;
       if (mode === 'syncing') { dot.className = 'w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse'; text.textContent = 'Sincronizando...'; }
       else if (mode === 'offline') { dot.className = 'w-2 h-2 rounded-full bg-[#DC2626]'; text.textContent = 'Sin conexión'; }
@@ -763,15 +616,13 @@
       if (active) setSyncStatus('syncing');
     }
 
-    // ==================== API SIN BLOQUEOS ====================
     async function fetchWithTimeout(url, options = {}) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
       try {
         return await fetch(url, { ...options, signal: controller.signal, redirect: 'follow' });
       } catch (err) {
-        if (err.name === 'AbortError') throw new Error('Conexión lenta. Intenta actualizar.');
-        throw new Error('Sin conexión al servidor.');
+        throw new Error(err.name === 'AbortError' ? 'Conexión lenta. Intenta actualizar.' : 'Sin conexión al servidor.');
       } finally {
         clearTimeout(timer);
       }
@@ -781,9 +632,7 @@
       const res = await fetchWithTimeout(`${API_URL}?action=${encodeURIComponent(action)}&_t=${Date.now()}`);
       if (!res.ok) throw new Error(`Error del servidor (${res.status})`);
       const data = await res.json();
-      if (data && (String(data.status).toLowerCase() === 'error' || data.error === true)) {
-        throw new Error(data.message || 'No se pudieron obtener los datos.');
-      }
+      if (data && String(data.status).toLowerCase() === 'error') throw new Error(data.message || 'Error al cargar datos.');
       return data;
     }
 
@@ -796,12 +645,8 @@
           body: JSON.stringify(payload),
         });
         if (!res.ok) throw new Error(`Error del servidor (${res.status})`);
-        const text = await res.text();
-        if (!text.trim()) throw new Error('Respuesta vacía del servidor.');
-        const data = JSON.parse(text);
-        if (data && (String(data.status).toLowerCase() === 'error' || data.error === true)) {
-          throw new Error(data.message || 'Error al guardar los cambios.');
-        }
+        const data = JSON.parse(await res.text());
+        if (data && String(data.status).toLowerCase() === 'error') throw new Error(data.message || 'Error al guardar.');
         return data;
       } finally {
         state.isWriting = false;
@@ -818,20 +663,15 @@
           Tasa_Cambio: toNumber(cfg.Tasa_Cambio, state.config.Tasa_Cambio || 45.0),
           Nombre_Negocio: String(cfg.Nombre_Negocio || '').trim() || 'KIOSKO VANESA',
         };
-
-        const rawInv = (Array.isArray(data.inventario) ? data.inventario : [])
-          .map(p => ({
-            codigo: String(p.codigo ?? '').trim(),
-            nombre: String(p.nombre ?? '').trim(),
-            precioUsd: toNumber(p.precioUsd, 0),
-            stock: toInt(p.stock, 0),
-            stockMinimo: toInt(p.stockMinimo, 0),
-            fotoUrl: String(p.fotoUrl ?? '').trim(),
-            estado: String(p.estado ?? 'Activo').trim(),
-          }))
-          .filter(p => p.codigo || p.nombre);
-
-        state.inventario = deduplicateInventory(rawInv);
+        state.inventario = deduplicateInventory((Array.isArray(data.inventario) ? data.inventario : []).map(p => ({
+          codigo: String(p.codigo ?? '').trim(),
+          nombre: String(p.nombre ?? '').trim(),
+          precioUsd: toNumber(p.precioUsd, 0),
+          stock: toInt(p.stock, 0),
+          stockMinimo: toInt(p.stockMinimo, 0),
+          fotoUrl: String(p.fotoUrl ?? '').trim(),
+          estado: String(p.estado ?? 'Activo').trim(),
+        })).filter(p => p.codigo || p.nombre));
 
         state.ventas = (Array.isArray(data.ventas) ? data.ventas : []).map(v => ({
           id: String(v.id ?? '').trim(),
@@ -877,7 +717,7 @@
           nota: String(m.nota ?? '').trim(),
         }));
       } catch (err) {
-        if (!silent) showToast(err.message || 'Error al cargar movimientos.', 'error');
+        if (!silent) showToast(err.message, 'error');
       } finally {
         state.isLoadingMovimientos = false;
         setSyncing(false, silent);
@@ -885,18 +725,48 @@
       }
     }
 
-    // Sincronización automática cada 12 segundos y al volver a la pestaña
-    setInterval(() => {
-      if (document.visibilityState === 'visible' && !state.isWriting && !state.isSyncing) {
-        loadAll(true);
-      }
-    }, POLL_INTERVAL_MS);
+    // Pistola USB / Bluetooth global
+    let gunBuffer = '', gunLastKeyTime = 0;
+    function isAnyModalOpen() {
+      return ['modal-rate', 'modal-checkout', 'modal-product', 'modal-stock', 'modal-delete', 'modal-unmatched']
+        .some(id => !$(id).classList.contains('hidden'));
+    }
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') loadAll(true);
+    document.addEventListener('keydown', (e) => {
+      if (isAnyModalOpen()) return;
+      const el = document.activeElement;
+      if (el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;
+      const now = Date.now();
+      if (now - gunLastKeyTime > 120) gunBuffer = '';
+      gunLastKeyTime = now;
+      if (e.key === 'Enter') {
+        const scanned = gunBuffer.trim();
+        gunBuffer = '';
+        if (scanned.length >= 3) { e.preventDefault(); handleGunScan(scanned); }
+        return;
+      }
+      if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) gunBuffer += e.key;
     });
 
-    // ==================== NAVEGACIÓN Y RENDER ====================
+    function handleGunScan(code) {
+      if (state.currentTab === 'escaner') return handleScannedCode(code);
+      const found = state.inventario.find(p => p.codigo.toLowerCase() === code.toLowerCase());
+      if (state.currentTab === 'ventas') {
+        if (found) { playBeep(true); addToCart(found, true); }
+        else {
+          playBeep(false);
+          state.unmatchedCode = code;
+          $('unmatched-modal-msg').textContent = `El código "${code}" no existe en tu inventario. ¿Deseas registrarlo ahora?`;
+          openModal('modal-unmatched');
+        }
+      } else if (state.currentTab === 'inventario') {
+        playBeep(true);
+        if (found) openProductModal(found, true);
+        else openProductModal({ codigo: code, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false);
+      }
+    }
+
+    // Navegación
     const TAB_TITLES = { ventas: 'Caja / Ventas', inventario: 'Inventario', escaner: 'Escáner QR', historial: 'Historial' };
 
     async function switchTab(tab) {
@@ -929,16 +799,12 @@
     }
 
     function renderTabsVisibility() {
-      ['ventas', 'inventario', 'escaner', 'historial'].forEach(t => {
-        $(`tab-${t}`).classList.toggle('hidden', state.currentTab !== t);
-      });
+      ['ventas', 'inventario', 'escaner', 'historial'].forEach(t => $(`tab-${t}`).classList.toggle('hidden', state.currentTab !== t));
       document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
         const active = btn.dataset.nav === state.currentTab;
         btn.querySelector('.nav-pill').classList.toggle('bg-[#FCD34D]', active);
         btn.classList.toggle('text-[#111827]', active);
         btn.classList.toggle('text-[#6B7280]', !active);
-        btn.querySelector('.nav-label').classList.toggle('font-bold', active);
-        btn.querySelector('.nav-label').classList.toggle('font-medium', !active);
       });
       document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
         const active = btn.dataset.nav === state.currentTab;
@@ -963,21 +829,20 @@
 
     function thumbHtml(fotoUrl, alt, sizeClass = 'w-12 h-12') {
       const url = normalizeImageUrl(fotoUrl);
-      if (url) {
-        return `<div class="${sizeClass} rounded-xl bg-white border border-[#E5E7EB] overflow-hidden shrink-0 flex items-center justify-center"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'" /></div>`;
-      }
-      return `<div class="${sizeClass} rounded-xl bg-white border border-[#E5E7EB] shrink-0 flex items-center justify-center text-[#9CA3AF]"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5"/></svg></div>`;
+      return url
+        ? `<div class="${sizeClass} rounded-xl bg-white border border-[#E5E7EB] overflow-hidden shrink-0"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'" /></div>`
+        : `<div class="${sizeClass} rounded-xl bg-white border border-[#E5E7EB] shrink-0 flex items-center justify-center text-[#9CA3AF] text-lg">📦</div>`;
     }
 
     function stockBadgeHtml(stock, min) {
       return stock <= min
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]">Stock: ${stock}</span>`
-        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">Stock: ${stock}</span>`;
+        ? `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]">Stock: ${stock}</span>`
+        : `<span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">Stock: ${stock}</span>`;
     }
 
-    // ==================== VENTAS ====================
+    // Ventas
     function getCartTotals() {
-      const totalUsd = state.cart.reduce((sum, item) => sum + item.product.precioUsd * item.cantidad, 0);
+      const totalUsd = state.cart.reduce((sum, i) => sum + i.product.precioUsd * i.cantidad, 0);
       return { totalUsd, totalBs: totalUsd * state.config.Tasa_Cambio };
     }
 
@@ -1006,53 +871,44 @@
     }
 
     function renderVentasSearchAndCatalog() {
-      const input = $('ventas-search-input');
-      const query = input.value.trim().toLowerCase();
+      const query = $('ventas-search-input').value.trim().toLowerCase();
       $('btn-clear-ventas-search').classList.toggle('hidden', !query);
-
-      const matches = query
-        ? state.inventario.filter(p => p.nombre.toLowerCase().includes(query) || p.codigo.toLowerCase().includes(query))
-        : state.inventario;
+      const matches = query ? state.inventario.filter(p => p.nombre.toLowerCase().includes(query) || p.codigo.toLowerCase().includes(query)) : state.inventario;
 
       const mobileBox = $('ventas-search-results');
-      if (!query) {
-        mobileBox.classList.add('hidden');
-        mobileBox.innerHTML = '';
-      } else {
+      if (!query) { mobileBox.classList.add('hidden'); mobileBox.innerHTML = ''; }
+      else {
         mobileBox.classList.remove('hidden');
-        mobileBox.innerHTML = matches.length === 0
-          ? `<p class="p-4 text-sm text-[#6B7280]">No se encontraron productos.</p>`
-          : matches.slice(0, 8).map(p => `
-              <button type="button" data-quick-add="${escapeHtml(p.codigo)}" class="w-full p-3 flex items-center gap-3 text-left hover:bg-[#F8F9FA]">
-                ${thumbHtml(p.fotoUrl, p.nombre, 'w-11 h-11')}
-                <div class="min-w-0 flex-1">
-                  <p class="text-sm font-semibold text-[#111827] truncate">${escapeHtml(p.nombre)}</p>
-                  <div class="flex items-center gap-1.5 mt-0.5">${stockBadgeHtml(p.stock, p.stockMinimo)}</div>
-                </div>
-                <div class="text-right shrink-0">
-                  <p class="font-mono-num text-sm font-bold text-[#111827]">${formatUsd(p.precioUsd)}</p>
-                  <p class="font-mono-num text-[11px] text-[#6B7280]">${formatBs(p.precioUsd * state.config.Tasa_Cambio)}</p>
-                </div>
-                <span class="w-9 h-9 rounded-xl bg-[#FCD34D] text-[#111827] font-bold text-lg flex items-center justify-center shrink-0">+</span>
-              </button>`).join('');
+        mobileBox.innerHTML = matches.length === 0 ? `<p class="p-4 text-sm text-[#6B7280]">Sin resultados.</p>` : matches.slice(0, 8).map(p => `
+          <button type="button" data-quick-add="${escapeHtml(p.codigo)}" class="w-full p-3 flex items-center gap-3 text-left hover:bg-[#F8F9FA]">
+            ${thumbHtml(p.fotoUrl, p.nombre, 'w-11 h-11')}
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-semibold truncate">${escapeHtml(p.nombre)}</p>
+              <div class="mt-0.5">${stockBadgeHtml(p.stock, p.stockMinimo)}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-mono-num text-sm font-bold">${formatUsd(p.precioUsd)}</p>
+              <p class="font-mono-num text-[11px] text-[#6B7280]">${formatBs(p.precioUsd * state.config.Tasa_Cambio)}</p>
+            </div>
+          </button>`).join('');
       }
 
-      $('desktop-catalog-count').textContent = `${matches.length} ${matches.length === 1 ? 'producto' : 'productos'}`;
+      $('desktop-catalog-count').textContent = `${matches.length} productos`;
       $('desktop-catalog-grid').innerHTML = matches.length === 0
-        ? `<div class="col-span-full bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center"><p class="text-sm font-bold text-[#111827]">Sin productos para mostrar</p><p class="text-xs text-[#6B7280] mt-1">Agrega productos desde la pestaña Inventario.</p></div>`
+        ? `<div class="col-span-full bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center"><p class="text-sm font-bold">Sin productos</p><p class="text-xs text-[#6B7280] mt-1">Agrega productos en Inventario.</p></div>`
         : matches.map(p => `
             <button type="button" data-quick-add="${escapeHtml(p.codigo)}" class="bg-white border border-[#E5E7EB] hover:border-[#111827] rounded-2xl p-3 text-left transition flex flex-col justify-between gap-2.5">
               <div class="flex items-start gap-2.5">
                 ${thumbHtml(p.fotoUrl, p.nombre, 'w-12 h-12')}
                 <div class="min-w-0 flex-1">
-                  <p class="text-sm font-bold text-[#111827] leading-snug line-clamp-2">${escapeHtml(p.nombre)}</p>
-                  <p class="font-mono-num text-[10px] text-[#6B7280] truncate mt-0.5">${escapeHtml(p.codigo)}</p>
+                  <p class="text-sm font-bold leading-snug line-clamp-2">${escapeHtml(p.nombre)}</p>
+                  <p class="font-mono-num text-[10px] text-[#6B7280] truncate">${escapeHtml(p.codigo)}</p>
                 </div>
               </div>
               <div class="flex items-end justify-between gap-2 pt-2 border-t border-[#F3F4F6]">
                 <div>${stockBadgeHtml(p.stock, p.stockMinimo)}</div>
                 <div class="text-right">
-                  <p class="font-mono-num text-sm font-extrabold text-[#111827]">${formatUsd(p.precioUsd)}</p>
+                  <p class="font-mono-num text-sm font-extrabold">${formatUsd(p.precioUsd)}</p>
                   <p class="font-mono-num text-[11px] text-[#6B7280]">${formatBs(p.precioUsd * state.config.Tasa_Cambio)}</p>
                 </div>
               </div>
@@ -1064,71 +920,54 @@
       const count = state.cart.reduce((s, i) => s + i.cantidad, 0);
       $('cart-header-title').textContent = `Carrito (${count} ${count === 1 ? 'artículo' : 'artículos'})`;
       $('btn-clear-cart').classList.toggle('hidden', state.cart.length === 0);
-
       const { totalUsd, totalBs } = getCartTotals();
       $('cart-total-usd').textContent = formatUsd(totalUsd);
       $('cart-total-bs').textContent = formatBs(totalBs);
       $('btn-open-checkout').disabled = state.cart.length === 0;
 
-      const list = $('cart-list');
-      if (state.cart.length === 0) {
-        list.innerHTML = `<div class="bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl px-6 py-10 text-center space-y-1.5"><p class="text-sm font-bold text-[#111827]">El carrito está vacío</p><p class="text-xs text-[#6B7280]">Escanea con pistola USB, usa la cámara o haz clic en un producto.</p></div>`;
-        return;
-      }
-
-      list.innerHTML = state.cart.map(item => {
-        const subUsd = item.product.precioUsd * item.cantidad;
-        const subBs = subUsd * state.config.Tasa_Cambio;
-        const codeEsc = escapeHtml(item.product.codigo);
-        return `
-          <div class="bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-3 space-y-2.5">
-            <div class="flex items-center gap-2.5">
-              ${thumbHtml(item.product.fotoUrl, item.product.nombre, 'w-11 h-11')}
-              <div class="min-w-0 flex-1">
-                <p class="text-sm font-bold text-[#111827] leading-snug line-clamp-2">${escapeHtml(item.product.nombre)}</p>
-                <p class="font-mono-num text-[11px] text-[#6B7280]">${formatUsd(item.product.precioUsd)} c/u</p>
-              </div>
-              <button type="button" data-cart-remove="${codeEsc}" class="w-9 h-9 rounded-xl flex items-center justify-center text-[#991B1B] hover:bg-[#FEF2F2] shrink-0 font-bold">✕</button>
-            </div>
-            <div class="pt-2 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-cart-dec="${codeEsc}" class="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] font-bold text-base">−</button>
-                <span class="w-8 text-center font-mono-num font-bold text-sm">${item.cantidad}</span>
-                <button type="button" data-cart-inc="${codeEsc}" class="w-9 h-9 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] font-bold text-base">+</button>
-              </div>
-              <div class="text-right">
-                <p class="font-mono-num text-sm font-extrabold text-[#111827]">${formatUsd(subUsd)}</p>
-                <p class="font-mono-num text-[11px] text-[#6B7280]">${formatBs(subBs)}</p>
-              </div>
-            </div>
-          </div>`;
-      }).join('');
+      $('cart-list').innerHTML = state.cart.length === 0
+        ? `<div class="bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl px-6 py-10 text-center space-y-1.5"><p class="text-sm font-bold">El carrito está vacío</p><p class="text-xs text-[#6B7280]">Escanea con pistola USB, usa la cámara o haz clic en un producto.</p></div>`
+        : state.cart.map(item => {
+            const subUsd = item.product.precioUsd * item.cantidad;
+            const codeEsc = escapeHtml(item.product.codigo);
+            return `
+              <div class="bg-[#F8F9FA] border border-[#E5E7EB] rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center gap-2.5">
+                  ${thumbHtml(item.product.fotoUrl, item.product.nombre, 'w-11 h-11')}
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-bold truncate">${escapeHtml(item.product.nombre)}</p>
+                    <p class="font-mono-num text-[11px] text-[#6B7280]">${formatUsd(item.product.precioUsd)} c/u</p>
+                  </div>
+                  <button type="button" data-cart-remove="${codeEsc}" class="w-9 h-9 rounded-xl text-[#991B1B] hover:bg-[#FEF2F2] font-bold">✕</button>
+                </div>
+                <div class="pt-2 border-t border-[#E5E7EB] flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-cart-dec="${codeEsc}" class="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] font-bold">−</button>
+                    <span class="w-8 text-center font-mono-num font-bold text-sm">${item.cantidad}</span>
+                    <button type="button" data-cart-inc="${codeEsc}" class="w-9 h-9 rounded-xl bg-[#FCD34D] font-bold">+</button>
+                  </div>
+                  <div class="text-right">
+                    <p class="font-mono-num text-sm font-extrabold">${formatUsd(subUsd)}</p>
+                    <p class="font-mono-num text-[11px] text-[#6B7280]">${formatBs(subUsd * state.config.Tasa_Cambio)}</p>
+                  </div>
+                </div>
+              </div>`;
+          }).join('');
     }
 
-    // ==================== INVENTARIO ====================
+    // Inventario
     function renderInventario() {
       const q = $('inv-search-input').value.trim().toLowerCase();
       $('btn-clear-inv-search').classList.toggle('hidden', !q);
-
       const lowCount = state.inventario.filter(p => p.stock <= p.stockMinimo).length;
       $('btn-filter-all').textContent = `Todos (${state.inventario.length})`;
       $('btn-filter-low').textContent = `Stock bajo (${lowCount})`;
+      $('btn-filter-all').className = !state.invOnlyLowStock ? 'px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-[#FCD34D] border-[#FCD34D]' : 'px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-white border-[#E5E7EB]';
+      $('btn-filter-low').className = state.invOnlyLowStock ? 'px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]' : 'px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-white border-[#E5E7EB]';
 
-      $('btn-filter-all').className = !state.invOnlyLowStock
-        ? 'px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-[#FCD34D] border-[#FCD34D] text-[#111827]'
-        : 'px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-white border-[#E5E7EB] text-[#111827]';
-      $('btn-filter-low').className = state.invOnlyLowStock
-        ? 'px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]'
-        : 'px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-white border-[#E5E7EB] text-[#111827]';
-
-      const filtered = state.inventario.filter(p => {
-        const matchesQ = !q || p.nombre.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q);
-        const matchesStock = !state.invOnlyLowStock || p.stock <= p.stockMinimo;
-        return matchesQ && matchesStock;
-      });
-
+      const filtered = state.inventario.filter(p => (!q || p.nombre.toLowerCase().includes(q) || p.codigo.toLowerCase().includes(q)) && (!state.invOnlyLowStock || p.stock <= p.stockMinimo));
       $('inventario-list').innerHTML = filtered.length === 0
-        ? `<div class="col-span-full bg-white border border-[#E5E7EB] rounded-2xl px-6 py-12 text-center"><p class="text-sm font-bold text-[#111827]">Sin productos para mostrar</p><p class="text-xs text-[#6B7280] mt-1">Toca "+ NUEVO PRODUCTO" para agregar tu inventario.</p></div>`
+        ? `<div class="col-span-full bg-white border border-[#E5E7EB] rounded-2xl px-6 py-12 text-center"><p class="text-sm font-bold">Sin productos para mostrar</p><p class="text-xs text-[#6B7280] mt-1">Toca "+ NUEVO PRODUCTO" para agregar.</p></div>`
         : filtered.map(p => {
             const codeEsc = escapeHtml(p.codigo);
             return `
@@ -1136,67 +975,51 @@
                 <div class="flex items-start gap-3">
                   ${thumbHtml(p.fotoUrl, p.nombre, 'w-16 h-16')}
                   <div class="min-w-0 flex-1 space-y-1">
-                    <p class="text-sm font-bold text-[#111827] leading-snug line-clamp-2">${escapeHtml(p.nombre)}</p>
+                    <p class="text-sm font-bold leading-snug line-clamp-2">${escapeHtml(p.nombre)}</p>
                     <p class="font-mono-num text-[11px] text-[#6B7280] truncate">Código: ${codeEsc}</p>
                     <div>${stockBadgeHtml(p.stock, p.stockMinimo)}</div>
                   </div>
                   <div class="text-right shrink-0">
-                    <p class="font-mono-num text-base font-extrabold text-[#111827]">${formatUsd(p.precioUsd)}</p>
+                    <p class="font-mono-num text-base font-extrabold">${formatUsd(p.precioUsd)}</p>
                     <p class="font-mono-num text-xs text-[#6B7280]">${formatBs(p.precioUsd * state.config.Tasa_Cambio)}</p>
                   </div>
                 </div>
                 <div class="pt-2.5 border-t border-[#F3F4F6] flex items-center gap-2">
-                  <button type="button" data-inv-edit="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] hover:bg-[#F3F4F6] text-xs font-bold">Editar</button>
-                  <button type="button" data-inv-stock="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] hover:bg-[#F3F4F6] text-xs font-bold">+/- Stock</button>
-                  <button type="button" data-inv-cart="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] hover:bg-[#FCD34D] font-bold text-sm shrink-0" title="Al carrito">+</button>
-                  <button type="button" data-inv-delete="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] font-bold text-sm shrink-0" title="Eliminar">✕</button>
+                  <button type="button" data-inv-edit="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs font-bold">Editar</button>
+                  <button type="button" data-inv-stock="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs font-bold">+/- Stock</button>
+                  <button type="button" data-inv-cart="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] font-bold">+</button>
+                  <button type="button" data-inv-delete="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] font-bold">✕</button>
                 </div>
               </div>`;
           }).join('');
     }
 
-    // ==================== ESCÁNER ====================
+    // Escáner
     function renderScannerUI() {
       const isSell = state.scannerMode === 'SEARCH_SELL';
-      $('btn-mode-sell').className = isSell
-        ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] text-[#111827] flex flex-col items-center gap-1 transition'
-        : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] text-[#111827] flex flex-col items-center gap-1 transition';
-      $('btn-mode-add').className = !isSell
-        ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] text-[#111827] flex flex-col items-center gap-1 transition'
-        : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] text-[#111827] flex flex-col items-center gap-1 transition';
+      $('btn-mode-sell').className = isSell ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] flex flex-col items-center gap-1' : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] flex flex-col items-center gap-1';
+      $('btn-mode-add').className = !isSell ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] flex flex-col items-center gap-1' : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] flex flex-col items-center gap-1';
       $('scanner-form-banner').classList.toggle('hidden', !state.pendingFormDraftForScan);
     }
 
     async function initScanner() {
-      const placeholder = $('scanner-placeholder');
-      const statusMsg = $('scanner-status-msg');
-      const select = $('camera-select');
-      if (typeof Html5Qrcode === 'undefined') {
-        placeholder.classList.remove('hidden');
-        statusMsg.textContent = 'Cámara no disponible.';
-        return;
-      }
+      if (typeof Html5Qrcode === 'undefined') { $('scanner-placeholder').classList.remove('hidden'); return; }
       try {
         const devices = await Html5Qrcode.getCameras();
         state.cameras = devices || [];
         if (state.cameras.length === 0) {
-          placeholder.classList.remove('hidden');
-          statusMsg.textContent = 'Sin cámara detectada (Pistola USB activa)';
-          select.innerHTML = '<option value="">Sin cámara disponible</option>';
+          $('scanner-placeholder').classList.remove('hidden');
+          $('scanner-status-msg').textContent = 'Sin cámara detectada (Pistola USB activa)';
+          $('camera-select').innerHTML = '<option value="">Sin cámara</option>';
           return;
         }
         const backCam = state.cameras.find(c => /back|rear|trasera|environment/i.test(c.label));
-        if (!state.selectedCameraId || !state.cameras.some(c => c.id === state.selectedCameraId)) {
-          state.selectedCameraId = (backCam || state.cameras[state.cameras.length - 1]).id;
-        }
-        select.innerHTML = state.cameras.map((c, idx) =>
-          `<option value="${escapeHtml(c.id)}" ${c.id === state.selectedCameraId ? 'selected' : ''}>${escapeHtml(c.label || `Cámara ${idx + 1}`)}</option>`
-        ).join('');
+        state.selectedCameraId = state.selectedCameraId || (backCam || state.cameras[state.cameras.length - 1]).id;
+        $('camera-select').innerHTML = state.cameras.map((c, i) => `<option value="${escapeHtml(c.id)}" ${c.id === state.selectedCameraId ? 'selected' : ''}>${escapeHtml(c.label || `Cámara ${i + 1}`)}</option>`).join('');
         await startScannerWithCamera(state.selectedCameraId);
       } catch {
-        placeholder.classList.remove('hidden');
-        statusMsg.textContent = 'Permiso de cámara requerido o sin cámara.';
-        select.innerHTML = '<option value="">Cámara no autorizada</option>';
+        $('scanner-placeholder').classList.remove('hidden');
+        $('scanner-status-msg').textContent = 'Permiso de cámara requerido.';
       }
     }
 
@@ -1209,21 +1032,14 @@
           cameraId ? { deviceId: { exact: cameraId } } : { facingMode: 'environment' },
           { fps: 10, qrbox: { width: 220, height: 220 } },
           (decodedText) => {
-            const now = Date.now();
-            const code = String(decodedText || '').trim();
-            if (!code || (code === state.lastScanCode && (now - state.lastScanTime) < 2200)) return;
-            state.lastScanCode = code;
-            state.lastScanTime = now;
-            if (navigator.vibrate) navigator.vibrate(70);
+            const now = Date.now(), code = String(decodedText || '').trim();
+            if (!code || (code === state.lastScanCode && now - state.lastScanTime < 2200)) return;
+            state.lastScanCode = code; state.lastScanTime = now;
             handleScannedCode(code);
-          },
-          () => {}
+          }, () => {}
         );
         state.scannerRunning = true;
-      } catch {
-        $('scanner-placeholder').classList.remove('hidden');
-        $('scanner-status-msg').textContent = 'No se pudo iniciar la cámara.';
-      }
+      } catch { $('scanner-placeholder').classList.remove('hidden'); }
     }
 
     async function stopScanner() {
@@ -1238,126 +1054,84 @@
       if (!code) return;
       $('scanner-last-read').classList.remove('hidden');
       $('scanner-last-code').textContent = code;
-
       if (state.pendingFormDraftForScan) {
         playBeep(true);
         const draft = state.pendingFormDraftForScan;
         state.pendingFormDraftForScan = null;
         switchTab('inventario');
         openProductModal({ ...draft, codigo: code }, draft.isEditing);
-        showToast(`Código escaneado: ${code}`, 'info');
         return;
       }
-
       const found = state.inventario.find(p => p.codigo.toLowerCase() === code.toLowerCase());
       if (state.scannerMode === 'SEARCH_SELL') {
         if (found) { playBeep(true); addToCart(found, true); }
-        else {
-          playBeep(false);
-          state.unmatchedCode = code;
-          $('unmatched-modal-msg').textContent = `El código "${code}" no existe en tu inventario. ¿Deseas registrarlo ahora?`;
-          openModal('modal-unmatched');
-        }
+        else { playBeep(false); state.unmatchedCode = code; $('unmatched-modal-msg').textContent = `El código "${code}" no existe. ¿Deseas crearlo?`; openModal('modal-unmatched'); }
       } else {
         playBeep(true);
-        if (found) { openProductModal(found, true); showToast('Código existente. Abriendo edición.', 'info'); }
+        if (found) openProductModal(found, true);
         else openProductModal({ codigo: code, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false);
       }
     }
 
-    // ==================== HISTORIAL ====================
+    // Historial
     function renderHistorial() {
       $('btn-subtab-ventas').textContent = `Ventas (${state.ventas.length})`;
       $('btn-subtab-movimientos').textContent = `Movimientos (${state.movimientos.length})`;
-      const isVentas = state.historySubTab === 'ventas';
-      $('btn-subtab-ventas').className = isVentas ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D] text-[#111827]' : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]';
-      $('btn-subtab-movimientos').className = !isVentas ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D] text-[#111827]' : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]';
-      $('history-ventas-view').classList.toggle('hidden', !isVentas);
-      $('history-movimientos-view').classList.toggle('hidden', isVentas);
+      const isV = state.historySubTab === 'ventas';
+      $('btn-subtab-ventas').className = isV ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D]' : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]';
+      $('btn-subtab-movimientos').className = !isV ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D]' : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]';
+      $('history-ventas-view').classList.toggle('hidden', !isV);
+      $('history-movimientos-view').classList.toggle('hidden', isV);
 
-      if (state.ventas.length === 0) {
-        $('history-ventas-view').innerHTML = `<div class="bg-white border border-[#E5E7EB] rounded-2xl px-6 py-10 text-center"><p class="text-sm font-bold">Sin ventas registradas</p></div>`;
-      } else {
-        const sumUsd = state.ventas.reduce((s, v) => s + v.totalUsd, 0);
-        const sumBs = state.ventas.reduce((s, v) => s + v.totalBs, 0);
-        $('history-ventas-view').innerHTML = `
-          <div class="p-4 rounded-2xl bg-[#FEF3C7]/70 border border-[#FCD34D] flex items-center justify-between">
-            <div><p class="text-[10px] font-bold uppercase text-[#111827]/70">Resumen</p><p class="text-xs font-semibold">${state.ventas.length} ventas</p></div>
-            <div class="text-right"><p class="font-mono-num text-xl font-extrabold">${formatUsd(sumUsd)}</p><p class="font-mono-num text-xs font-semibold">${formatBs(sumBs)}</p></div>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${state.ventas.map(v => `
+      $('history-ventas-view').innerHTML = state.ventas.length === 0
+        ? `<div class="bg-white border border-[#E5E7EB] rounded-2xl p-10 text-center text-sm font-bold">Sin ventas registradas</div>`
+        : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${state.ventas.map(v => `
+            <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between"><div><p class="text-sm font-bold">${v.id ? `Venta #${escapeHtml(v.id)}` : 'Venta'}</p><p class="text-xs text-[#6B7280]">${escapeHtml(v.fecha)}</p></div><span class="px-2.5 py-1 rounded-full bg-[#F8F9FA] border text-[11px] font-semibold h-fit">${escapeHtml(v.metodoPago)}</span></div>
+              ${v.detalle ? `<div class="p-2.5 rounded-xl bg-[#F8F9FA] text-xs">${escapeHtml(v.detalle)}</div>` : ''}
+              <div class="pt-2 border-t flex justify-between items-end"><span class="font-mono-num text-[11px] text-[#6B7280]">Tasa: ${formatRatePlain(v.tasa)}</span><div class="text-right"><p class="font-mono-num text-base font-extrabold">${formatUsd(v.totalUsd)}</p><p class="font-mono-num text-xs text-[#6B7280]">${formatBs(v.totalBs)}</p></div></div>
+            </div>`).join('')}</div>`;
+
+      $('history-movimientos-view').innerHTML = state.isLoadingMovimientos && state.movimientos.length === 0
+        ? `<div class="py-10 text-center text-xs text-[#6B7280]">Cargando movimientos...</div>`
+        : state.movimientos.length === 0
+          ? `<div class="bg-white border border-[#E5E7EB] rounded-2xl p-10 text-center text-sm font-bold">Sin movimientos registrados</div>`
+          : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${state.movimientos.map(m => `
               <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 space-y-2">
-                <div class="flex justify-between gap-2">
-                  <div><p class="text-sm font-bold">${v.id ? `Venta #${escapeHtml(v.id)}` : 'Venta'}</p><p class="text-xs text-[#6B7280]">${escapeHtml(v.fecha)}</p></div>
-                  ${v.metodoPago ? `<span class="px-2.5 py-1 rounded-full bg-[#F8F9FA] border border-[#E5E7EB] text-[11px] font-semibold h-fit">${escapeHtml(v.metodoPago)}</span>` : ''}
-                </div>
-                ${v.detalle ? `<div class="p-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs">${escapeHtml(v.detalle)}</div>` : ''}
-                <div class="pt-2 border-t border-[#F3F4F6] flex justify-between items-end">
-                  <span class="font-mono-num text-[11px] text-[#6B7280]">Tasa: ${formatRatePlain(v.tasa)}</span>
-                  <div class="text-right"><p class="font-mono-num text-base font-extrabold">${formatUsd(v.totalUsd)}</p><p class="font-mono-num text-xs text-[#6B7280]">${formatBs(v.totalBs)}</p></div>
-                </div>
-              </div>`).join('')}
-          </div>`;
-      }
-
-      if (state.isLoadingMovimientos && state.movimientos.length === 0) {
-        $('history-movimientos-view').innerHTML = `<div class="py-10 text-center text-xs text-[#6B7280]">Cargando movimientos...</div>`;
-      } else if (state.movimientos.length === 0) {
-        $('history-movimientos-view').innerHTML = `<div class="bg-white border border-[#E5E7EB] rounded-2xl px-6 py-10 text-center"><p class="text-sm font-bold">Sin movimientos registrados</p></div>`;
-      } else {
-        $('history-movimientos-view').innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">${state.movimientos.map(m => `
-          <div class="bg-white border border-[#E5E7EB] rounded-2xl p-4 space-y-2">
-            <div class="flex justify-between gap-2">
-              <div class="min-w-0"><p class="text-sm font-bold truncate">${escapeHtml(m.producto)}</p><p class="font-mono-num text-[11px] text-[#6B7280]">${escapeHtml([m.codigo, m.fecha].filter(Boolean).join(' · '))}</p></div>
-              <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold h-fit">${escapeHtml(m.tipo)}</span>
-            </div>
-            ${m.nota ? `<p class="text-xs text-[#6B7280]">${escapeHtml(m.nota)}</p>` : ''}
-            <div class="pt-2 border-t border-[#F3F4F6] flex justify-between text-xs font-mono-num">
-              <span class="font-bold">Cant: ${m.cantidad > 0 ? `+${m.cantidad}` : m.cantidad}</span>
-              <span class="font-semibold">Stock final: ${m.stockFinal}</span>
-            </div>
-          </div>`).join('')}</div>`;
-      }
+                <div class="flex justify-between"><div><p class="text-sm font-bold">${escapeHtml(m.producto)}</p><p class="font-mono-num text-[11px] text-[#6B7280]">${escapeHtml(m.codigo)} · ${escapeHtml(m.fecha)}</p></div><span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold h-fit">${escapeHtml(m.tipo)}</span></div>
+                ${m.nota ? `<p class="text-xs text-[#6B7280]">${escapeHtml(m.nota)}</p>` : ''}
+                <div class="pt-2 border-t flex justify-between text-xs font-mono-num"><span class="font-bold">Cant: ${m.cantidad > 0 ? `+${m.cantidad}` : m.cantidad}</span><span>Stock final: ${m.stockFinal}</span></div>
+              </div>`).join('')}</div>`;
     }
 
-    // ==================== MODALES ====================
-    function openModal(id) { const el = $(id); if (el) el.classList.remove('hidden'); }
-    function closeModal(id) { const el = $(id); if (el) el.classList.add('hidden'); }
+    // Modales
+    function openModal(id) { $(id).classList.remove('hidden'); }
+    function closeModal(id) { $(id).classList.add('hidden'); }
 
     function openRateModal() {
       $('input-rate').value = state.config.Tasa_Cambio.toFixed(2);
       $('rate-preview-bs').textContent = formatBs(10 * state.config.Tasa_Cambio);
       openModal('modal-rate');
-      setTimeout(() => $('input-rate').focus(), 50);
     }
 
     async function saveRate() {
       const val = toNumber($('input-rate').value, 0);
-      if (val <= 0) return showToast('Ingresa una tasa válida.', 'error');
+      if (val <= 0) return showToast('Tasa inválida.', 'error');
       const prev = state.config.Tasa_Cambio;
-      state.config.Tasa_Cambio = val;
-      renderAll();
+      state.config.Tasa_Cambio = val; renderAll();
       setButtonLoading($('btn-save-rate'), true, 'Guardar');
       try {
         await apiPost({ action: 'updateConfig', parametro: 'Tasa_Cambio', valor: val });
-        saveCache();
-        closeModal('modal-rate');
-        showToast('Tasa actualizada.', 'success');
+        saveCache(); closeModal('modal-rate'); showToast('Tasa actualizada.');
       } catch (err) {
-        state.config.Tasa_Cambio = prev;
-        renderAll();
-        showToast(err.message, 'error');
-      } finally {
-        setButtonLoading($('btn-save-rate'), false, 'Guardar');
-      }
+        state.config.Tasa_Cambio = prev; renderAll(); showToast(err.message, 'error');
+      } finally { setButtonLoading($('btn-save-rate'), false, 'Guardar'); }
     }
 
     function openCheckoutModal() {
       if (state.cart.length === 0) return;
       const { totalUsd, totalBs } = getCartTotals();
-      const count = state.cart.reduce((s, i) => s + i.cantidad, 0);
-      $('checkout-subtitle').textContent = `${count} ${count === 1 ? 'producto' : 'productos'} · Tasa ${formatRatePlain(state.config.Tasa_Cambio)}`;
+      $('checkout-subtitle').textContent = `${state.cart.reduce((s, i) => s + i.cantidad, 0)} productos · Tasa ${formatRatePlain(state.config.Tasa_Cambio)}`;
       $('checkout-total-usd').textContent = formatUsd(totalUsd);
       $('checkout-total-bs').textContent = formatBs(totalBs);
       renderPaymentMethods();
@@ -1365,10 +1139,10 @@
     }
 
     function renderPaymentMethods() {
-      $('payment-methods-list').innerHTML = PAYMENT_METHODS.map(method => {
-        const selected = state.selectedPaymentMethod === method;
-        return `<button type="button" data-pay-method="${escapeHtml(method)}" class="w-full px-4 py-3 rounded-xl flex items-center justify-between text-left ${selected ? 'bg-[#FEF3C7] border-2 border-[#111827] font-bold' : 'bg-[#F8F9FA] border border-[#E5E7EB] font-medium'}"><span class="text-sm">${escapeHtml(method)}</span>${selected ? '<span>✓</span>' : ''}</button>`;
-      }).join('');
+      $('payment-methods-list').innerHTML = PAYMENT_METHODS.map(m => `
+        <button type="button" data-pay-method="${escapeHtml(m)}" class="w-full px-4 py-3 rounded-xl flex justify-between text-left ${state.selectedPaymentMethod === m ? 'bg-[#FEF3C7] border-2 border-[#111827] font-bold' : 'bg-[#F8F9FA] border border-[#E5E7EB]'}">
+          <span class="text-sm">${escapeHtml(m)}</span>${state.selectedPaymentMethod === m ? '<span>✓</span>' : ''}
+        </button>`).join('');
     }
 
     async function confirmSale() {
@@ -1380,24 +1154,13 @@
           action: 'registerSale',
           venta: {
             items: state.cart.map(i => ({ codigo: i.product.codigo, nombre: i.product.nombre, cantidad: i.cantidad, precioUsd: i.product.precioUsd })),
-            totalUsd: Number(totalUsd.toFixed(2)),
-            tasa: state.config.Tasa_Cambio,
-            totalBs: Number(totalBs.toFixed(2)),
-            metodoPago: state.selectedPaymentMethod,
+            totalUsd: Number(totalUsd.toFixed(2)), tasa: state.config.Tasa_Cambio, totalBs: Number(totalBs.toFixed(2)), metodoPago: state.selectedPaymentMethod
           }
         });
-        state.cart = [];
-        closeModal('modal-checkout');
-        renderVentas();
-        renderBadges();
-        showToast(`Venta registrada (${state.selectedPaymentMethod}).`, 'success');
-        loadAll(true);
-        if (state.movimientos.length > 0) loadMovimientos(true);
-      } catch (err) {
-        showToast(err.message, 'error');
-      } finally {
-        setButtonLoading($('btn-confirm-sale'), false, 'CONFIRMAR VENTA');
-      }
+        state.cart = []; closeModal('modal-checkout'); renderVentas(); renderBadges();
+        showToast('Venta registrada.'); loadAll(true);
+      } catch (err) { showToast(err.message, 'error'); }
+      finally { setButtonLoading($('btn-confirm-sale'), false, 'CONFIRMAR VENTA'); }
     }
 
     function openProductModal(product = null, isEditing = false) {
@@ -1412,8 +1175,6 @@
       $('prod-precio').value = product?.precioUsd !== undefined && product?.precioUsd !== '' ? product.precioUsd : '';
       $('prod-stock').value = product?.stock !== undefined ? product.stock : 1;
       $('prod-stock-min').value = product?.stockMinimo !== undefined ? product.stockMinimo : 5;
-      $('input-photo-gallery').value = '';
-      $('input-photo-camera').value = '';
       $('prod-precio-bs-preview').textContent = `Equivalente: ${formatBs(toNumber($('prod-precio').value, 0) * state.config.Tasa_Cambio)}`;
       updateProductPhotoPreview();
       openModal('modal-product');
@@ -1436,13 +1197,11 @@
           const img = new Image();
           img.onerror = () => reject(new Error('Formato no soportado.'));
           img.onload = () => {
-            const MAX_WIDTH = 600;
-            let width = img.width, height = img.height;
-            if (width > MAX_WIDTH) { height = Math.round((height * MAX_WIDTH) / width); width = MAX_WIDTH; }
-            const canvas = document.createElement('canvas');
-            canvas.width = width; canvas.height = height;
-            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.7));
+            let w = img.width, h = img.height;
+            if (w > 600) { h = Math.round((h * 600) / w); w = 600; }
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.7));
           };
           img.src = reader.result;
         };
@@ -1450,118 +1209,83 @@
       });
     }
 
-    async function handlePhotoSelected(event) {
-      const file = event.target.files?.[0];
+    async function handlePhotoSelected(e) {
+      const file = e.target.files?.[0];
       if (!file) return;
       $('prod-photo-status').textContent = 'Optimizando imagen...';
       try {
         state.formFotoBase64 = await compressImageFile(file);
-        $('prod-photo-status').textContent = 'Imagen lista para guardar.';
+        $('prod-photo-status').textContent = 'Imagen lista.';
         updateProductPhotoPreview();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
+      } catch (err) { showToast(err.message, 'error'); }
     }
 
     async function saveProductSubmit(e) {
       e.preventDefault();
-      const codigo = $('prod-codigo').value.trim();
-      const nombre = $('prod-nombre').value.trim();
-      const precioUsd = toNumber($('prod-precio').value, -1);
-      const stock = toInt($('prod-stock').value, -1);
-      const stockMinimo = toInt($('prod-stock-min').value, -1);
-      if (!codigo || !nombre || precioUsd < 0 || stock < 0 || stockMinimo < 0) return showToast('Completa los campos obligatorios.', 'error');
-
+      const codigo = $('prod-codigo').value.trim(), nombre = $('prod-nombre').value.trim();
+      const precioUsd = toNumber($('prod-precio').value, -1), stock = toInt($('prod-stock').value, -1), stockMinimo = toInt($('prod-stock-min').value, -1);
+      if (!codigo || !nombre || precioUsd < 0 || stock < 0 || stockMinimo < 0) return showToast('Completa los campos.', 'error');
       setButtonLoading($('btn-save-product'), true, 'Guardar');
       try {
-        await apiPost({
-          action: 'saveProduct',
-          producto: { codigo, nombre, precioUsd: Number(precioUsd.toFixed(2)), stock, stockMinimo, fotoUrl: state.formFotoUrl, fotoBase64: state.formFotoBase64 }
-        });
-        closeModal('modal-product');
-        showToast(`Producto "${nombre}" guardado.`, 'success');
-        loadAll(true);
-      } catch (err) {
-        showToast(err.message, 'error');
-      } finally {
-        setButtonLoading($('btn-save-product'), false, 'Guardar');
-      }
+        await apiPost({ action: 'saveProduct', producto: { codigo, nombre, precioUsd: Number(precioUsd.toFixed(2)), stock, stockMinimo, fotoUrl: state.formFotoUrl, fotoBase64: state.formFotoBase64 } });
+        closeModal('modal-product'); showToast(`Guardado: ${nombre}`); loadAll(true);
+      } catch (err) { showToast(err.message, 'error'); }
+      finally { setButtonLoading($('btn-save-product'), false, 'Guardar'); }
     }
 
     function openStockModal(product) {
-      state.activeStockProduct = product;
-      state.stockAdjType = 'Entrada';
-      state.stockAdjSubtract = false;
+      state.activeStockProduct = product; state.stockAdjType = 'Entrada'; state.stockAdjSubtract = false;
       $('stock-modal-subtitle').textContent = `${product.nombre} · Actual: ${product.stock}`;
-      $('input-stock-qty').value = '1';
-      $('input-stock-nota').value = '';
-      renderStockModalControls();
-      openModal('modal-stock');
+      $('input-stock-qty').value = '1'; $('input-stock-nota').value = '';
+      renderStockModalControls(); openModal('modal-stock');
     }
 
     function renderStockModalControls() {
-      const isEntrada = state.stockAdjType === 'Entrada';
-      $('btn-stock-type-entrada').className = isEntrada ? 'py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold';
-      $('btn-stock-type-ajuste').className = !isEntrada ? 'py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold';
-      $('stock-sign-row').classList.toggle('hidden', isEntrada);
-      $('btn-stock-sign-plus').className = !state.stockAdjSubtract ? 'py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold';
-      $('btn-stock-sign-minus').className = state.stockAdjSubtract ? 'py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold';
+      const isE = state.stockAdjType === 'Entrada';
+      $('btn-stock-type-entrada').className = isE ? 'py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2.5 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
+      $('btn-stock-type-ajuste').className = !isE ? 'py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2.5 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
+      $('stock-sign-row').classList.toggle('hidden', isE);
+      $('btn-stock-sign-plus').className = !state.stockAdjSubtract ? 'py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
+      $('btn-stock-sign-minus').className = state.stockAdjSubtract ? 'py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
       const qty = Math.abs(toInt($('input-stock-qty').value, 0));
-      const projected = (state.activeStockProduct?.stock || 0) + ((!isEntrada && state.stockAdjSubtract) ? -qty : qty);
-      $('stock-projected-text').textContent = `${projected} uds`;
+      $('stock-projected-text').textContent = `${(state.activeStockProduct?.stock || 0) + ((!isE && state.stockAdjSubtract) ? -qty : qty)} uds`;
     }
 
     async function confirmStockAdjustment() {
-      const product = state.activeStockProduct;
-      if (!product) return;
+      const p = state.activeStockProduct; if (!p) return;
       const absQty = Math.abs(toInt($('input-stock-qty').value, 0));
-      if (absQty <= 0) return showToast('Ingresa una cantidad mayor a 0.', 'error');
-      const cantidad = (state.stockAdjType === 'Ajuste' && state.stockAdjSubtract) ? -absQty : absQty;
+      if (absQty <= 0) return showToast('Cantidad inválida.', 'error');
       setButtonLoading($('btn-confirm-stock'), true, 'Aplicar');
       try {
-        await apiPost({ action: 'adjustStock', codigo: product.codigo, cantidad, tipo: state.stockAdjType, nota: $('input-stock-nota').value.trim() });
-        closeModal('modal-stock');
-        showToast('Stock actualizado.', 'success');
-        loadAll(true);
-      } catch (err) {
-        showToast(err.message, 'error');
-      } finally {
-        setButtonLoading($('btn-confirm-stock'), false, 'Aplicar');
-      }
+        await apiPost({ action: 'adjustStock', codigo: p.codigo, cantidad: (state.stockAdjType === 'Ajuste' && state.stockAdjSubtract) ? -absQty : absQty, tipo: state.stockAdjType, nota: $('input-stock-nota').value.trim() });
+        closeModal('modal-stock'); showToast('Stock actualizado.'); loadAll(true);
+      } catch (err) { showToast(err.message, 'error'); }
+      finally { setButtonLoading($('btn-confirm-stock'), false, 'Aplicar'); }
     }
 
-    function openDeleteModal(product) {
-      state.activeDeleteProduct = product;
-      $('delete-modal-msg').textContent = `¿Seguro que deseas eliminar "${product.nombre}"?`;
+    function openDeleteModal(p) {
+      state.activeDeleteProduct = p;
+      $('delete-modal-msg').textContent = `¿Seguro que deseas eliminar "${p.nombre}"?`;
       openModal('modal-delete');
     }
 
     async function confirmDelete() {
-      const product = state.activeDeleteProduct;
-      if (!product) return;
+      const p = state.activeDeleteProduct; if (!p) return;
       setButtonLoading($('btn-confirm-delete'), true, 'Eliminar');
       try {
-        await apiPost({ action: 'deleteProduct', codigo: product.codigo });
-        state.cart = state.cart.filter(i => i.product.codigo.toLowerCase() !== product.codigo.toLowerCase());
-        closeModal('modal-delete');
-        showToast('Producto eliminado.', 'success');
-        loadAll(true);
-      } catch (err) {
-        showToast(err.message, 'error');
-      } finally {
-        setButtonLoading($('btn-confirm-delete'), false, 'Eliminar');
-      }
+        await apiPost({ action: 'deleteProduct', codigo: p.codigo });
+        state.cart = state.cart.filter(i => i.product.codigo.toLowerCase() !== p.codigo.toLowerCase());
+        closeModal('modal-delete'); showToast('Producto eliminado.'); loadAll(true);
+      } catch (err) { showToast(err.message, 'error'); }
+      finally { setButtonLoading($('btn-confirm-delete'), false, 'Eliminar'); }
     }
 
-    // ==================== EVENTOS ====================
-    document.querySelectorAll('[data-nav]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.nav)));
-    document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.closeModal)));
+    // ==================== CONEXIÓN DE EVENTOS ====================
+    document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.nav)));
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
 
     on('btn-open-rate', 'click', openRateModal);
-    on('btn-refresh', 'click', () => {
-      loadAll(false);
-      if (state.currentTab === 'historial' && state.historySubTab === 'movimientos') loadMovimientos(false);
-    });
+    on('btn-refresh', 'click', () => { loadAll(false); if (state.currentTab === 'historial' && state.historySubTab === 'movimientos') loadMovimientos(false); });
     on('input-rate', 'input', () => { $('rate-preview-bs').textContent = formatBs(10 * toNumber($('input-rate').value, 0)); });
     on('btn-save-rate', 'click', saveRate);
 
@@ -1570,25 +1294,18 @@
     on('ventas-search-input', 'keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        const q = $('ventas-search-input').value.trim();
-        if (!q) return;
+        const q = $('ventas-search-input').value.trim(); if (!q) return;
         const exact = state.inventario.find(p => p.codigo.toLowerCase() === q.toLowerCase());
         if (exact) { playBeep(true); addToCart(exact, true); }
-        else { playBeep(false); state.unmatchedCode = q; $('unmatched-modal-msg').textContent = `El código "${q}" no existe. ¿Deseas registrarlo?`; openModal('modal-unmatched'); }
-        $('ventas-search-input').value = '';
-        renderVentasSearchAndCatalog();
+        else { playBeep(false); state.unmatchedCode = q; $('unmatched-modal-msg').textContent = `El código "${q}" no existe. ¿Deseas crearlo?`; openModal('modal-unmatched'); }
+        $('ventas-search-input').value = ''; renderVentasSearchAndCatalog();
       }
     });
     on('btn-clear-ventas-search', 'click', () => { $('ventas-search-input').value = ''; renderVentasSearchAndCatalog(); });
 
-    const quickAddHandler = (e) => {
-      const btn = e.target.closest('[data-quick-add]');
-      if (!btn) return;
-      const prod = state.inventario.find(p => p.codigo === btn.dataset.quickAdd);
-      if (prod) { playBeep(true); addToCart(prod, true); }
-    };
-    on('ventas-search-results', 'click', quickAddHandler);
-    on('desktop-catalog-grid', 'click', quickAddHandler);
+    const quickAdd = (e) => { const b = e.target.closest('[data-quick-add]'); if (!b) return; const p = state.inventario.find(x => x.codigo === b.dataset.quickAdd); if (p) { playBeep(true); addToCart(p, true); } };
+    on('ventas-search-results', 'click', quickAdd);
+    on('desktop-catalog-grid', 'click', quickAdd);
 
     on('cart-list', 'click', (e) => {
       const inc = e.target.closest('[data-cart-inc]'); if (inc) return updateCartQty(inc.dataset.cartInc, 1);
@@ -1597,10 +1314,7 @@
     });
     on('btn-clear-cart', 'click', () => { state.cart = []; renderVentas(); renderBadges(); });
     on('btn-open-checkout', 'click', openCheckoutModal);
-    on('payment-methods-list', 'click', (e) => {
-      const btn = e.target.closest('[data-pay-method]');
-      if (btn) { state.selectedPaymentMethod = btn.dataset.payMethod; renderPaymentMethods(); }
-    });
+    on('payment-methods-list', 'click', (e) => { const b = e.target.closest('[data-pay-method]'); if (b) { state.selectedPaymentMethod = b.dataset.payMethod; renderPaymentMethods(); } });
     on('btn-confirm-sale', 'click', confirmSale);
 
     on('btn-new-product', 'click', () => openProductModal(null, false));
@@ -1610,10 +1324,10 @@
     on('btn-filter-low', 'click', () => { state.invOnlyLowStock = true; renderInventario(); });
 
     on('inventario-list', 'click', (e) => {
-      const edit = e.target.closest('[data-inv-edit]'); if (edit) { const p = state.inventario.find(x => x.codigo === edit.dataset.invEdit); if (p) openProductModal(p, true); return; }
-      const stock = e.target.closest('[data-inv-stock]'); if (stock) { const p = state.inventario.find(x => x.codigo === stock.dataset.invStock); if (p) openStockModal(p); return; }
-      const cartBtn = e.target.closest('[data-inv-cart]'); if (cartBtn) { const p = state.inventario.find(x => x.codigo === cartBtn.dataset.invCart); if (p) { playBeep(true); addToCart(p, true); } return; }
-      const del = e.target.closest('[data-inv-delete]'); if (del) { const p = state.inventario.find(x => x.codigo === del.dataset.invDelete); if (p) openDeleteModal(p); }
+      const ed = e.target.closest('[data-inv-edit]'); if (ed) { const p = state.inventario.find(x => x.codigo === ed.dataset.invEdit); if (p) openProductModal(p, true); return; }
+      const st = e.target.closest('[data-inv-stock]'); if (st) { const p = state.inventario.find(x => x.codigo === st.dataset.invStock); if (p) openStockModal(p); return; }
+      const ca = e.target.closest('[data-inv-cart]'); if (ca) { const p = state.inventario.find(x => x.codigo === ca.dataset.invCart); if (p) { playBeep(true); addToCart(p, true); } return; }
+      const dl = e.target.closest('[data-inv-delete]'); if (dl) { const p = state.inventario.find(x => x.codigo === dl.dataset.invDelete); if (p) openDeleteModal(p); }
     });
 
     on('prod-codigo', 'keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); playBeep(true); $('prod-nombre').focus(); } });
@@ -1623,19 +1337,8 @@
     on('btn-remove-photo', 'click', () => { state.formFotoUrl = ''; state.formFotoBase64 = ''; updateProductPhotoPreview(); });
     on('product-form', 'submit', saveProductSubmit);
     on('btn-scan-for-form', 'click', () => {
-      state.pendingFormDraftForScan = {
-        isEditing: state.editingProduct,
-        codigo: $('prod-codigo').value.trim(),
-        nombre: $('prod-nombre').value.trim(),
-        precioUsd: $('prod-precio').value,
-        stock: $('prod-stock').value,
-        stockMinimo: $('prod-stock-min').value,
-        fotoUrl: state.formFotoUrl,
-        fotoBase64: state.formFotoBase64,
-      };
-      closeModal('modal-product');
-      state.scannerMode = 'ADD_NEW';
-      switchTab('escaner');
+      state.pendingFormDraftForScan = { isEditing: state.editingProduct, codigo: $('prod-codigo').value.trim(), nombre: $('prod-nombre').value.trim(), precioUsd: $('prod-precio').value, stock: $('prod-stock').value, stockMinimo: $('prod-stock-min').value, fotoUrl: state.formFotoUrl, fotoBase64: state.formFotoBase64 };
+      closeModal('modal-product'); state.scannerMode = 'ADD_NEW'; switchTab('escaner');
     });
 
     on('btn-stock-type-entrada', 'click', () => { state.stockAdjType = 'Entrada'; state.stockAdjSubtract = false; renderStockModalControls(); });
@@ -1646,11 +1349,7 @@
     on('btn-confirm-stock', 'click', confirmStockAdjustment);
 
     on('btn-confirm-delete', 'click', confirmDelete);
-    on('btn-create-unmatched', 'click', () => {
-      const code = state.unmatchedCode || '';
-      closeModal('modal-unmatched');
-      openProductModal({ codigo: code, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false);
-    });
+    on('btn-create-unmatched', 'click', () => { const c = state.unmatchedCode || ''; closeModal('modal-unmatched'); openProductModal({ codigo: c, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false); });
 
     on('btn-mode-sell', 'click', () => { state.scannerMode = 'SEARCH_SELL'; renderScannerUI(); });
     on('btn-mode-add', 'click', () => { state.scannerMode = 'ADD_NEW'; renderScannerUI(); });
@@ -1658,19 +1357,18 @@
     on('btn-toggle-camera', 'click', initScanner);
     on('btn-start-camera', 'click', initScanner);
 
-    function submitManualCode() {
-      const code = $('manual-code-input').value.trim();
-      if (!code) return;
-      $('manual-code-input').value = '';
-      handleScannedCode(code);
-    }
+    function submitManualCode() { const c = $('manual-code-input').value.trim(); if (!c) return; $('manual-code-input').value = ''; handleScannedCode(c); }
     on('btn-manual-code-submit', 'click', submitManualCode);
     on('manual-code-input', 'keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitManualCode(); } });
 
     on('btn-subtab-ventas', 'click', () => { state.historySubTab = 'ventas'; renderHistorial(); });
     on('btn-subtab-movimientos', 'click', () => { state.historySubTab = 'movimientos'; renderHistorial(); loadMovimientos(false); });
 
-    // ARRANQUE INMEDIATO SIN PANTALLA DE BLOQUEO
+    // Polling automático cada 12s
+    setInterval(() => { if (document.visibilityState === 'visible' && !state.isWriting && !state.isSyncing) loadAll(true); }, POLL_INTERVAL_MS);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadAll(true); });
+
+    // Arranque inmediato
     loadCache();
     renderAll();
     loadAll(false);
