@@ -39,10 +39,10 @@
   <!-- ========================================================= -->
   <!-- PANTALLA DE BIENVENIDA Y TURNO -->
   <!-- ========================================================= -->
-  <div id="welcome-screen" class="fixed inset-0 z-50 bg-[#F8F9FA] flex items-center justify-center p-4">
+  <div id="welcome-screen" style="display: none; z-index: 9990;" class="fixed inset-0 bg-[#F8F9FA] flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-white border border-[#E5E7EB] rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
       <div class="text-center space-y-2">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FCD34D] text-[#111827] flex items-center justify-center font-extrabold text-xl shadow-xs">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FCD34D] text-[#111827] flex items-center justify-center font-extrabold text-xl">
           POS
         </div>
         <h1 id="welcome-business-name" class="text-2xl font-extrabold text-[#111827]">KIOSKO VANESA</h1>
@@ -64,7 +64,7 @@
           </div>
         </div>
 
-        <button id="btn-start-shift" type="submit" class="w-full py-4 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] active:scale-[0.99] text-[#111827] font-extrabold text-base transition shadow-xs">
+        <button id="btn-start-shift" type="submit" class="w-full py-4 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] text-[#111827] font-extrabold text-base transition">
           INICIAR TURNO
         </button>
       </form>
@@ -96,32 +96,32 @@
         <div class="p-3 rounded-2xl bg-[#FEF3C7]/60 border border-[#FCD34D] space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[10px] font-bold uppercase tracking-wider text-[#111827]/70">Turno activo</span>
-            <button id="btn-change-shift-pc" type="button" class="text-[11px] font-bold text-[#111827] underline">Cambiar</button>
+            <button id="btn-change-shift-pc" type="button" class="text-[11px] font-bold text-[#111827] underline cursor-pointer">Cambiar</button>
           </div>
           <p id="sidebar-shift-user" class="text-xs font-extrabold text-[#111827] truncate">—</p>
         </div>
       </div>
 
       <nav class="flex-1 p-3 space-y-1.5">
-        <button data-nav="ventas" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-[#FCD34D] text-[#111827] transition">
+        <button data-nav="ventas" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-[#FCD34D] text-[#111827] transition cursor-pointer">
           <span>Caja / Ventas</span>
-          <span data-badge="cart" class="hidden min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#111827] text-white text-[11px] font-bold flex items-center justify-center">0</span>
+          <span data-badge="cart" style="display:none" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#111827] text-white text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
-        <button data-nav="inventario" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition">
+        <button data-nav="inventario" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition cursor-pointer">
           <span class="flex items-center gap-1.5"><span>Inventario</span><span class="admin-lock-icon text-xs">🔒</span></span>
-          <span data-badge="low-stock" class="hidden min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#991B1B] text-white text-[11px] font-bold flex items-center justify-center">0</span>
+          <span data-badge="low-stock" style="display:none" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#991B1B] text-white text-[11px] font-bold flex items-center justify-center">0</span>
         </button>
-        <button data-nav="escaner" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition">
+        <button data-nav="escaner" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition cursor-pointer">
           <span>Escáner QR / Cámara</span>
         </button>
-        <button data-nav="historial" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition">
+        <button data-nav="historial" type="button" class="nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition cursor-pointer">
           <span class="flex items-center gap-1.5"><span>Historial</span><span class="admin-lock-icon text-xs">🔒</span></span>
         </button>
       </nav>
 
       <div class="p-4 border-t border-[#E5E7EB] space-y-2.5">
-        <button id="btn-admin-toggle-pc" type="button" class="w-full py-2.5 px-3 rounded-xl bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-          <span id="btn-admin-toggle-pc-text">🔒 Entrar como Admin</span>
+        <button id="btn-lock-admin-pc" type="button" style="display:none" class="w-full py-2.5 px-3 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span>🔓 Bloquear Modo Admin</span>
         </button>
         <div class="p-3 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] space-y-1">
           <div class="flex items-center gap-2">
@@ -147,18 +147,18 @@
             <h1 id="header-screen-title" class="text-lg lg:text-xl font-extrabold text-[#111827] leading-tight truncate">Caja / Ventas</h1>
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0">
-            <!-- BOTÓN VISIBLE MODO ADMIN (PC Y TELÉFONO) -->
-            <button id="btn-admin-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold transition cursor-pointer">
-              <span id="btn-admin-toggle-text">🔒 Modo Admin</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-lock-admin-mobile" type="button" style="display:none" class="lg:hidden px-2.5 py-2 rounded-full bg-[#065F46] text-white text-[11px] font-bold">
+              🔓 Bloquear
             </button>
 
-            <button id="btn-open-rate" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#FEF3C7] border border-[#F59E0B]/50 hover:bg-[#FCD34D] transition text-[#111827] cursor-pointer" title="Cambiar tasa (Solo Admin)">
-              <span id="header-rate-text" class="font-mono-num text-xs font-bold whitespace-nowrap">Tasa: 45,00 Bs/$</span>
-              <span class="admin-lock-icon text-[11px]">🔒</span>
+            <!-- BOTÓN TASA BCV (PIDE CLAVE AL PRESIONAR) -->
+            <button id="btn-open-rate" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-full bg-[#FEF3C7] border border-[#F59E0B]/60 hover:bg-[#FCD34D] transition text-[#111827] cursor-pointer" title="Presiona para cambiar Tasa BCV (Clave Admin)">
+              <span class="font-mono-num text-xs font-bold whitespace-nowrap">Tasa BCV: <span id="header-rate-text">45,00 Bs/$</span></span>
+              <span class="admin-lock-icon text-xs">🔒</span>
             </button>
 
-            <button id="btn-refresh" type="button" class="h-10 px-3 rounded-xl flex items-center justify-center gap-2 text-[#111827] bg-[#F8F9FA] border border-[#E5E7EB] hover:bg-[#F3F4F6] transition" title="Actualizar">
+            <button id="btn-refresh" type="button" class="h-10 px-3 rounded-xl flex items-center justify-center gap-2 text-[#111827] bg-[#F8F9FA] border border-[#E5E7EB] hover:bg-[#F3F4F6] transition cursor-pointer" title="Actualizar">
               <svg id="icon-refresh" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
               </svg>
@@ -166,13 +166,13 @@
             </button>
           </div>
         </div>
-        <div id="sync-progress-bar" class="hidden h-[3px] w-full bg-[#FEF3C7] overflow-hidden">
+        <div id="sync-progress-bar" style="display:none" class="h-[3px] w-full bg-[#FEF3C7] overflow-hidden">
           <div class="h-full w-1/3 bg-[#FBBF24] animate-sync-bar"></div>
         </div>
       </header>
 
       <!-- TOASTS -->
-      <div id="toast-container" class="fixed top-20 left-1/2 lg:left-auto lg:right-6 -translate-x-1/2 lg:translate-x-0 z-50 w-[calc(100%-2rem)] max-w-[420px] pointer-events-none flex flex-col gap-2"></div>
+      <div id="toast-container" style="z-index: 10000;" class="fixed top-20 left-1/2 lg:left-auto lg:right-6 -translate-x-1/2 lg:translate-x-0 w-[calc(100%-2rem)] max-w-[420px] pointer-events-none flex flex-col gap-2"></div>
 
       <!-- CONTENIDO -->
       <main class="flex-1 flex flex-col">
@@ -186,15 +186,15 @@
               <div class="flex flex-col sm:flex-row gap-2.5">
                 <div class="relative flex-1">
                   <input id="ventas-search-input" type="text" autocomplete="off" placeholder="Buscar producto o escanear con pistola USB..." class="w-full pl-4 pr-10 py-3.5 rounded-2xl bg-[#F8F9FA] lg:bg-white border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm text-[#111827] placeholder-[#6B7280] transition" />
-                  <button id="btn-clear-ventas-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#E5E7EB]">✕</button>
+                  <button id="btn-clear-ventas-search" type="button" style="display:none" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#E5E7EB]">✕</button>
                 </div>
 
-                <button id="btn-ventas-scan" type="button" class="py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] transition text-[#111827] font-bold text-sm flex items-center justify-center gap-2 shrink-0">
+                <button id="btn-ventas-scan" type="button" class="py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] transition text-[#111827] font-bold text-sm flex items-center justify-center gap-2 shrink-0 cursor-pointer">
                   <span>ESCANEAR QR</span>
                 </button>
               </div>
 
-              <div id="ventas-search-results" class="hidden lg:hidden bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden divide-y divide-[#E5E7EB] shadow-sm"></div>
+              <div id="ventas-search-results" style="display:none" class="lg:hidden bg-white border border-[#E5E7EB] rounded-2xl overflow-hidden divide-y divide-[#E5E7EB] shadow-sm"></div>
 
               <div class="hidden lg:block space-y-3">
                 <div class="flex items-center justify-between">
@@ -210,7 +210,7 @@
               <div class="lg:bg-white lg:border lg:border-[#E5E7EB] lg:rounded-3xl lg:flex lg:flex-col lg:max-h-[calc(100vh-6.5rem)] overflow-hidden">
                 <div class="flex items-center justify-between pt-1 lg:px-5 lg:py-4 lg:border-b lg:border-[#E5E7EB]">
                   <h2 id="cart-header-title" class="text-base font-extrabold text-[#111827]">Carrito (0 artículos)</h2>
-                  <button id="btn-clear-cart" type="button" class="hidden text-xs font-bold text-[#991B1B] hover:underline px-2 py-1">Vaciar</button>
+                  <button id="btn-clear-cart" type="button" style="display:none" class="text-xs font-bold text-[#991B1B] hover:underline px-2 py-1">Vaciar</button>
                 </div>
 
                 <div id="cart-list" class="mt-3 lg:mt-0 lg:p-4 space-y-2.5 lg:flex-1 lg:overflow-y-auto"></div>
@@ -226,7 +226,7 @@
                       <p id="cart-total-bs" class="font-mono-num text-lg font-bold text-[#111827] leading-tight">Bs. 0,00</p>
                     </div>
                   </div>
-                  <button id="btn-open-checkout" type="button" disabled class="w-full py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] disabled:bg-[#E5E7EB] disabled:text-[#6B7280] disabled:cursor-not-allowed text-[#111827] font-bold text-base transition">
+                  <button id="btn-open-checkout" type="button" disabled class="w-full py-3.5 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] disabled:bg-[#E5E7EB] disabled:text-[#6B7280] disabled:cursor-not-allowed text-[#111827] font-bold text-base transition cursor-pointer">
                     COBRAR
                   </button>
                 </div>
@@ -237,17 +237,17 @@
         </section>
 
         <!-- PESTAÑA 2: INVENTARIO (SOLO ADMIN) -->
-        <section id="tab-inventario" class="hidden flex-1 p-4 lg:p-6 pb-24 lg:pb-8">
+        <section id="tab-inventario" style="display:none" class="flex-1 p-4 lg:p-6 pb-24 lg:pb-8">
           <div class="max-w-[1400px] mx-auto space-y-4">
             <div class="flex flex-col md:flex-row md:items-center gap-3">
               <div class="relative flex-1">
                 <input id="inv-search-input" type="text" autocomplete="off" placeholder="Buscar en inventario por nombre o código..." class="w-full pl-4 pr-10 py-3.5 rounded-2xl bg-[#F8F9FA] lg:bg-white border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-sm text-[#111827] placeholder-[#6B7280] transition" />
-                <button id="btn-clear-inv-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#E5E7EB]">✕</button>
+                <button id="btn-clear-inv-search" type="button" style="display:none" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#E5E7EB]">✕</button>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
                 <button id="btn-filter-all" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-[#FCD34D] border-[#FCD34D] text-[#111827]">Todos (0)</button>
                 <button id="btn-filter-low" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold border bg-white border-[#E5E7EB] text-[#111827]">Stock bajo (0)</button>
-                <button id="btn-new-product" type="button" class="w-full sm:w-auto py-3 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] text-[#111827] font-bold text-sm transition">+ NUEVO PRODUCTO</button>
+                <button id="btn-new-product" type="button" class="w-full sm:w-auto py-3 px-5 rounded-2xl bg-[#FCD34D] hover:bg-[#FBBF24] text-[#111827] font-bold text-sm transition cursor-pointer">+ NUEVO PRODUCTO</button>
               </div>
             </div>
             <div id="inventario-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
@@ -255,9 +255,9 @@
         </section>
 
         <!-- PESTAÑA 3: ESCÁNER -->
-        <section id="tab-escaner" class="hidden flex-1 p-4 lg:p-6 pb-24 lg:pb-8">
+        <section id="tab-escaner" style="display:none" class="flex-1 p-4 lg:p-6 pb-24 lg:pb-8">
           <div class="max-w-4xl mx-auto space-y-4">
-            <div id="scanner-form-banner" class="hidden px-4 py-3 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] text-xs font-semibold">
+            <div id="scanner-form-banner" style="display:none" class="px-4 py-3 rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] text-xs font-semibold">
               Escaneando código QR para rellenar el formulario del producto.
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -270,7 +270,7 @@
                 </div>
                 <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#111827] flex items-center justify-center">
                   <div id="qr-reader" class="w-full h-full"></div>
-                  <div id="scanner-placeholder" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-[#111827]/95">
+                  <div id="scanner-placeholder" style="display:none" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white bg-[#111827]/95">
                     <p id="scanner-status-msg" class="text-sm font-semibold">Cámara no disponible</p>
                     <p class="text-xs text-white/75 mt-1">Usa tu pistola USB o activa la cámara del dispositivo.</p>
                     <button id="btn-start-camera" type="button" class="mt-3 px-4 py-2 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-[#111827] font-bold text-xs">Activar cámara</button>
@@ -282,11 +282,11 @@
                 <div class="bg-white border border-[#E5E7EB] rounded-3xl p-4 space-y-3">
                   <p class="text-xs font-bold uppercase tracking-wider text-[#6B7280]">Modo del escáner</p>
                   <div class="grid grid-cols-2 gap-2.5">
-                    <button id="btn-mode-sell" type="button" class="p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] text-[#111827] flex flex-col items-center gap-1">
+                    <button id="btn-mode-sell" type="button" class="p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] text-[#111827] flex flex-col items-center gap-1 cursor-pointer">
                       <span class="font-bold text-sm">Buscar / Vender</span>
                       <span class="text-[11px] opacity-75">Agrega al carrito</span>
                     </button>
-                    <button id="btn-mode-add" type="button" class="p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] text-[#111827] flex flex-col items-center gap-1">
+                    <button id="btn-mode-add" type="button" class="p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] text-[#111827] flex flex-col items-center gap-1 cursor-pointer">
                       <span class="font-bold text-sm">Agregar Nuevo <span class="admin-lock-icon">🔒</span></span>
                       <span class="text-[11px] opacity-75">Solo Admin</span>
                     </button>
@@ -301,7 +301,7 @@
                   </div>
                 </div>
 
-                <p id="scanner-last-read" class="hidden text-center text-xs text-[#6B7280] bg-white border border-[#E5E7EB] rounded-2xl py-2.5 px-4">
+                <p id="scanner-last-read" style="display:none" class="text-center text-xs text-[#6B7280] bg-white border border-[#E5E7EB] rounded-2xl py-2.5 px-4">
                   Último código leído: <span id="scanner-last-code" class="font-mono-num font-bold text-[#111827]"></span>
                 </p>
               </div>
@@ -310,7 +310,7 @@
         </section>
 
         <!-- PESTAÑA 4: HISTORIAL (SOLO ADMIN) -->
-        <section id="tab-historial" class="hidden flex-1 p-4 lg:p-6 pb-24 lg:pb-8">
+        <section id="tab-historial" style="display:none" class="flex-1 p-4 lg:p-6 pb-24 lg:pb-8">
           <div class="max-w-5xl mx-auto space-y-4">
             <div class="p-1 rounded-2xl bg-white border border-[#E5E7EB] grid grid-cols-3 gap-1 max-w-lg">
               <button id="btn-subtab-ventas" type="button" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D] text-[#111827]">Ventas (0)</button>
@@ -318,8 +318,8 @@
               <button id="btn-subtab-turnos" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]">Turnos (0)</button>
             </div>
             <div id="history-ventas-view" class="space-y-4"></div>
-            <div id="history-movimientos-view" class="hidden space-y-3"></div>
-            <div id="history-turnos-view" class="hidden space-y-3"></div>
+            <div id="history-movimientos-view" style="display:none" class="space-y-3"></div>
+            <div id="history-turnos-view" style="display:none" class="space-y-3"></div>
           </div>
         </section>
 
@@ -331,16 +331,16 @@
           <button data-nav="ventas" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#111827]">
             <div class="relative px-4 py-1 rounded-full nav-pill bg-[#FCD34D]">
               <span class="text-sm font-bold">🛒</span>
-              <span data-badge="cart" class="hidden absolute -top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#111827] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+              <span data-badge="cart" style="display:none" class="absolute -top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#111827] text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </div>
             <span class="text-[11px] font-bold nav-label">Ventas</span>
           </button>
           <button data-nav="inventario" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#6B7280]">
             <div class="relative px-4 py-1 rounded-full nav-pill">
               <span class="text-sm font-bold">📦</span>
-              <span data-badge="low-stock" class="hidden absolute -top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#991B1B] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+              <span data-badge="low-stock" style="display:none" class="absolute -top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#991B1B] text-white text-[10px] font-bold flex items-center justify-center">0</span>
             </div>
-            <span class="text-[11px] font-medium nav-label">Inventario</span>
+            <span class="text-[11px] font-medium nav-label">Inventario 🔒</span>
           </button>
           <button data-nav="escaner" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#6B7280]">
             <div class="relative px-4 py-1 rounded-full nav-pill"><span class="text-sm font-bold">📷</span></div>
@@ -348,7 +348,7 @@
           </button>
           <button data-nav="historial" type="button" class="nav-btn-mobile flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#6B7280]">
             <div class="relative px-4 py-1 rounded-full nav-pill"><span class="text-sm font-bold">📋</span></div>
-            <span class="text-[11px] font-medium nav-label">Historial</span>
+            <span class="text-[11px] font-medium nav-label">Historial 🔒</span>
           </button>
         </div>
       </nav>
@@ -356,44 +356,44 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODALES -->
+  <!-- MODALES (DISPLAY DIRECTO ANTI-BLOQUEO) -->
   <!-- ========================================================= -->
 
   <!-- MODAL CLAVE ADMIN -->
-  <div id="modal-admin" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="w-full max-w-[400px] bg-white rounded-3xl border border-[#E5E7EB] p-6 space-y-4 shadow-xl">
+  <div id="modal-admin" style="display: none; z-index: 9999;" class="fixed inset-0 bg-black/55 flex items-center justify-center p-4">
+    <div class="w-full max-w-[400px] bg-white rounded-3xl border border-[#E5E7EB] p-6 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-lg font-extrabold text-[#111827]">Acceso Administrador</h3>
-          <p class="text-xs text-[#6B7280]">Ingresa tu clave para modificar inventario, tasa o ver historial.</p>
+          <h3 class="text-lg font-extrabold text-[#111827]">🔒 Clave de Administrador</h3>
+          <p id="admin-modal-subtitle" class="text-xs text-[#6B7280] mt-0.5">Ingresa tu clave para continuar.</p>
         </div>
-        <button data-close-modal="modal-admin" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#F8F9FA]">✕</button>
+        <button data-close-modal="modal-admin" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#F8F9FA] cursor-pointer">✕</button>
       </div>
       <form id="admin-form" class="space-y-4">
         <div>
-          <label for="input-admin-key" class="block text-xs font-bold text-[#111827] mb-1.5">Clave de administrador</label>
-          <input id="input-admin-key" type="password" required autocomplete="off" placeholder="••••" class="w-full px-4 py-3 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-center font-mono-num text-lg font-bold tracking-widest" />
+          <label for="input-admin-key" class="block text-xs font-bold text-[#111827] mb-1.5">Contraseña Admin</label>
+          <input id="input-admin-key" type="password" required autocomplete="off" placeholder="Escribe la clave..." class="w-full px-4 py-3.5 rounded-xl bg-[#F8F9FA] border-2 border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none text-center font-mono-num text-lg font-bold tracking-widest" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button data-close-modal="modal-admin" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cancelar</button>
-          <button id="btn-verify-admin" type="submit" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold text-[#111827]">Entrar</button>
+          <button data-close-modal="modal-admin" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA] cursor-pointer">Cancelar</button>
+          <button id="btn-verify-admin" type="submit" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-extrabold text-[#111827] cursor-pointer">DESBLOQUEAR</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL TASA -->
-  <div id="modal-rate" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+  <!-- MODAL TASA BCV -->
+  <div id="modal-rate" style="display: none; z-index: 9998;" class="fixed inset-0 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-[440px] bg-white rounded-3xl border border-[#E5E7EB] p-5 space-y-4 shadow-xl">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-lg font-extrabold text-[#111827]">Tasa de Cambio</h3>
+          <h3 class="text-lg font-extrabold text-[#111827]">Tasa BCV</h3>
           <p class="text-xs text-[#6B7280]">Recalcula todos los precios en Bs. al instante.</p>
         </div>
         <button data-close-modal="modal-rate" type="button" class="w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:bg-[#F8F9FA]">✕</button>
       </div>
       <div>
-        <label for="input-rate" class="block text-xs font-bold text-[#111827] mb-1.5">Tasa (Bs. por 1 USD)</label>
+        <label for="input-rate" class="block text-xs font-bold text-[#111827] mb-1.5">Tasa BCV (Bs. por 1 USD)</label>
         <input id="input-rate" type="number" step="0.01" min="0.01" class="w-full px-3.5 py-3 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] focus:border-[#111827] focus:bg-white outline-none font-mono-num text-base font-bold text-[#111827]" />
       </div>
       <div class="px-3.5 py-2.5 rounded-xl bg-[#FEF3C7]/60 border border-[#FCD34D] flex items-center justify-between text-xs">
@@ -408,7 +408,7 @@
   </div>
 
   <!-- MODAL COBRO -->
-  <div id="modal-checkout" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+  <div id="modal-checkout" style="display: none; z-index: 9998;" class="fixed inset-0 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-[460px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl border border-[#E5E7EB] p-5 space-y-4 shadow-xl">
       <div class="flex items-start justify-between gap-2">
         <div>
@@ -433,7 +433,7 @@
   </div>
 
   <!-- MODAL PRODUCTO -->
-  <div id="modal-product" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+  <div id="modal-product" style="display: none; z-index: 9998;" class="fixed inset-0 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-[480px] max-h-[92vh] overflow-y-auto bg-white rounded-3xl border border-[#E5E7EB] p-5 space-y-3.5 shadow-xl">
       <div class="flex items-start justify-between gap-2">
         <div>
@@ -474,13 +474,13 @@
         <div class="p-3 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] space-y-2.5">
           <div class="flex items-center gap-3">
             <div class="w-16 h-16 rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex items-center justify-center shrink-0">
-              <img id="prod-photo-preview" src="" alt="Vista previa" class="hidden w-full h-full object-cover" />
+              <img id="prod-photo-preview" src="" alt="Vista previa" style="display:none" class="w-full h-full object-cover" />
               <span id="prod-photo-placeholder" class="text-xl text-[#9CA3AF]">🖼️</span>
             </div>
             <div class="min-w-0 flex-1">
               <p class="text-xs font-bold text-[#111827]">Foto del producto</p>
               <p id="prod-photo-status" class="text-[11px] text-[#6B7280] mt-0.5">Optimización automática para carga rápida.</p>
-              <span id="prod-photo-ready-badge" class="hidden inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[10px] font-bold">✓ Lista</span>
+              <span id="prod-photo-ready-badge" style="display:none" class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[10px] font-bold">✓ Lista</span>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -493,7 +493,7 @@
               <input id="input-photo-camera" type="file" accept="image/*" capture="environment" class="hidden" />
             </label>
           </div>
-          <button id="btn-remove-photo" type="button" class="hidden text-xs font-semibold text-[#991B1B] hover:underline">Quitar foto</button>
+          <button id="btn-remove-photo" type="button" style="display:none" class="text-xs font-semibold text-[#991B1B] hover:underline">Quitar foto</button>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -505,7 +505,7 @@
   </div>
 
   <!-- MODAL STOCK -->
-  <div id="modal-stock" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+  <div id="modal-stock" style="display: none; z-index: 9998;" class="fixed inset-0 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-[440px] bg-white rounded-3xl border border-[#E5E7EB] p-5 space-y-4 shadow-xl">
       <div class="flex items-start justify-between gap-2">
         <div>
@@ -518,7 +518,7 @@
         <button id="btn-stock-type-entrada" type="button" class="py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold">Entrada (+)</button>
         <button id="btn-stock-type-ajuste" type="button" class="py-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold">Ajuste (+/-)</button>
       </div>
-      <div id="stock-sign-row" class="hidden grid grid-cols-2 gap-2">
+      <div id="stock-sign-row" style="display:none" class="grid grid-cols-2 gap-2">
         <button id="btn-stock-sign-plus" type="button" class="py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold">Sumar (+)</button>
         <button id="btn-stock-sign-minus" type="button" class="py-2 rounded-xl border border-[#E5E7EB] bg-[#F8F9FA] text-xs font-semibold">Restar (-)</button>
       </div>
@@ -544,7 +544,7 @@
   </div>
 
   <!-- MODAL ELIMINAR -->
-  <div id="modal-delete" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+  <div id="modal-delete" style="display: none; z-index: 9998;" class="fixed inset-0 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-[420px] bg-white rounded-3xl border border-[#E5E7EB] p-5 space-y-4 shadow-xl">
       <h3 class="text-lg font-extrabold text-[#111827]">Eliminar producto</h3>
       <p id="delete-modal-msg" class="text-sm text-[#6B7280]"></p>
@@ -556,26 +556,29 @@
   </div>
 
   <!-- MODAL CÓDIGO NO ENCONTRADO -->
-  <div id="modal-unmatched" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+  <div id="modal-unmatched" style="display: none; z-index: 9998;" class="fixed inset-0 bg-black/45 flex items-center justify-center p-4">
     <div class="w-full max-w-[420px] bg-white rounded-3xl border border-[#E5E7EB] p-5 space-y-4 shadow-xl">
       <h3 class="text-lg font-extrabold text-[#111827]">Producto no encontrado</h3>
       <p id="unmatched-modal-msg" class="text-sm text-[#6B7280]"></p>
       <div class="grid grid-cols-2 gap-2.5">
         <button data-close-modal="modal-unmatched" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cerrar</button>
-        <button id="btn-create-unmatched" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold">Crear producto <span class="admin-lock-icon">🔒</span></button>
+        <button id="btn-create-unmatched" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold">Crear producto 🔒</button>
       </div>
     </div>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwuU__MIggpOxNXcDe90vk_E-LY3xUDlLx4rRpPg7igDU2EKorLWSV_m-ukjwhFw7RhtQ/exec';
-    const CACHE_KEY = 'pos_kiosko_cache_v5';
-    const SHIFT_KEY = 'pos_kiosko_shift_v2';
+    const CACHE_KEY = 'pos_kiosko_cache_v6';
+    const SHIFT_KEY = 'pos_kiosko_shift_v3';
     const POLL_INTERVAL_MS = 12000;
     const FETCH_TIMEOUT_MS = 12000;
     const PAYMENT_METHODS = ['Efectivo $', 'Pago Móvil / Bs.', 'Punto de Venta', 'Pago Mixto'];
 
     const $ = (id) => document.getElementById(id);
+    const showEl = (id, displayType = 'block') => { const el = $(id); if (el) el.style.display = displayType; };
+    const hideEl = (id) => { const el = $(id); if (el) el.style.display = 'none'; };
+    const isVisible = (id) => { const el = $(id); return el && el.style.display !== 'none'; };
     const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
 
     const state = {
@@ -594,13 +597,11 @@
       isLoadingHistorial: false,
       selectedPaymentMethod: PAYMENT_METHODS[0],
 
-      // Turno y Admin
       shift: { persona: '', turno: 'Mañana' },
       selectedShiftOpt: 'Mañana',
       adminKey: '',
       pendingAdminCallback: null,
 
-      // Formularios / Modales
       editingProduct: false,
       formFotoUrl: '',
       formFotoBase64: '',
@@ -611,7 +612,6 @@
       activeDeleteProduct: null,
       unmatchedCode: null,
 
-      // Cámara
       html5QrCode: null,
       scannerRunning: false,
       cameras: [],
@@ -620,7 +620,6 @@
       lastScanTime: 0,
     };
 
-    // ==================== UTILIDADES SEGURAS ====================
     function escapeHtml(str) {
       const map = { '&': '\u0026amp;', '<': '\u0026lt;', '>': '\u0026gt;', '"': '\u0026quot;', "'": '\u0026#39;' };
       return String(str ?? '').replace(/[&<>"']/g, m => map[m]);
@@ -701,7 +700,7 @@
     function setButtonLoading(btn, loading, defaultText) {
       if (!btn) return;
       btn.disabled = loading;
-      btn.innerHTML = loading ? `<span>Procesando...</span>` : `<span>${escapeHtml(defaultText)}</span>`;
+      btn.innerHTML = loading ? `<span>Verificando...</span>` : `<span>${escapeHtml(defaultText)}</span>`;
     }
 
     function setSyncStatus(mode) {
@@ -715,8 +714,8 @@
     function setSyncing(active, silent = false) {
       state.isSyncing = active;
       if (!silent) {
-        $('sync-progress-bar').classList.toggle('hidden', !active);
-        $('icon-refresh').classList.toggle('animate-spin', active);
+        if (active) { showEl('sync-progress-bar'); $('icon-refresh').classList.add('animate-spin'); }
+        else { hideEl('sync-progress-bar'); $('icon-refresh').classList.remove('animate-spin'); }
       }
       if (active) setSyncStatus('syncing');
     }
@@ -727,12 +726,12 @@
         const saved = JSON.parse(sessionStorage.getItem(SHIFT_KEY) || 'null');
         if (saved && saved.persona) {
           state.shift = saved;
-          $('welcome-screen').classList.add('hidden');
+          hideEl('welcome-screen');
           renderShiftUI();
           return;
         }
       } catch {}
-      $('welcome-screen').classList.remove('hidden');
+      showEl('welcome-screen', 'flex');
     }
 
     function renderShiftUI() {
@@ -745,7 +744,7 @@
       $('welcome-name').value = state.shift.persona || '';
       state.selectedShiftOpt = state.shift.turno || 'Mañana';
       renderShiftOptions();
-      $('welcome-screen').classList.remove('hidden');
+      showEl('welcome-screen', 'flex');
       setTimeout(() => $('welcome-name').focus(), 50);
     }
 
@@ -761,35 +760,24 @@
     // ==================== SEGURIDAD ADMIN ====================
     function updateAdminUI() {
       const isAdmin = !!state.adminKey;
-
-      const btnTop = $('btn-admin-toggle');
-      const textTop = $('btn-admin-toggle-text');
-      if (btnTop && textTop) {
-        textTop.textContent = isAdmin ? '🔓 Admin (Salir)' : '🔒 Modo Admin';
-        btnTop.className = isAdmin
-          ? 'inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#065F46] hover:bg-[#047857] text-white text-xs font-bold transition cursor-pointer'
-          : 'inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold transition cursor-pointer';
+      if (isAdmin) {
+        showEl('btn-lock-admin-pc', 'flex');
+        showEl('btn-lock-admin-mobile', 'inline-flex');
+      } else {
+        hideEl('btn-lock-admin-pc');
+        hideEl('btn-lock-admin-mobile');
       }
-
-      const btnPc = $('btn-admin-toggle-pc');
-      const textPc = $('btn-admin-toggle-pc-text');
-      if (btnPc && textPc) {
-        textPc.textContent = isAdmin ? '🔓 Admin Activo · Bloquear' : '🔒 Entrar como Admin';
-        btnPc.className = isAdmin
-          ? 'w-full py-2.5 px-3 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer'
-          : 'w-full py-2.5 px-3 rounded-xl bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
-      }
-
       document.querySelectorAll('.admin-lock-icon').forEach(el => {
         el.textContent = isAdmin ? '🔓' : '🔒';
       });
     }
 
-    function requireAdmin(callback) {
+    function requireAdmin(callback, subtitle = 'Ingresa la clave de Administrador para continuar.') {
       if (state.adminKey) return callback();
       state.pendingAdminCallback = callback;
+      $('admin-modal-subtitle').textContent = subtitle;
       $('input-admin-key').value = '';
-      openModal('modal-admin');
+      showEl('modal-admin', 'flex');
       setTimeout(() => $('input-admin-key').focus(), 60);
     }
 
@@ -930,7 +918,7 @@
     let gunBuffer = '', gunLastKeyTime = 0;
     function isAnyModalOpen() {
       return ['welcome-screen', 'modal-admin', 'modal-rate', 'modal-checkout', 'modal-product', 'modal-stock', 'modal-delete', 'modal-unmatched']
-        .some(id => !$(id).classList.contains('hidden'));
+        .some(id => isVisible(id));
     }
 
     document.addEventListener('keydown', (e) => {
@@ -957,8 +945,8 @@
         else {
           playBeep(false);
           state.unmatchedCode = code;
-          $('unmatched-modal-msg').textContent = `El código "${code}" no existe en tu inventario. ¿Deseas registrarlo? (Requiere clave Admin)`;
-          openModal('modal-unmatched');
+          $('unmatched-modal-msg').textContent = `El código "${code}" no existe en tu inventario. ¿Deseas registrarlo? (Pide clave Admin)`;
+          showEl('modal-unmatched', 'flex');
         }
       } else if (state.currentTab === 'inventario') {
         playBeep(true);
@@ -971,8 +959,11 @@
     const TAB_TITLES = { ventas: 'Caja / Ventas', inventario: 'Inventario (Admin)', escaner: 'Escáner QR', historial: 'Historial (Admin)' };
 
     async function switchTab(tab, skipAdminCheck = false) {
-      if (!skipAdminCheck && (tab === 'inventario' || tab === 'historial')) {
-        return requireAdmin(() => switchTab(tab, true));
+      if (!skipAdminCheck && tab === 'inventario') {
+        return requireAdmin(() => switchTab('inventario', true), 'Ingresa la clave de Administrador para entrar a Inventario.');
+      }
+      if (!skipAdminCheck && tab === 'historial') {
+        return requireAdmin(() => switchTab('historial', true), 'Ingresa la clave de Administrador para ver el Historial.');
       }
       const prevTab = state.currentTab;
       state.currentTab = tab;
@@ -1001,11 +992,14 @@
       $('welcome-business-name').textContent = name;
       document.title = `${name} — POS`;
       $('header-screen-title').textContent = TAB_TITLES[state.currentTab] || 'Caja / Ventas';
-      $('header-rate-text').textContent = 'Tasa: ' + formatRatePlain(state.config.Tasa_Cambio);
+      $('header-rate-text').textContent = formatRatePlain(state.config.Tasa_Cambio);
     }
 
     function renderTabsVisibility() {
-      ['ventas', 'inventario', 'escaner', 'historial'].forEach(t => $(`tab-${t}`).classList.toggle('hidden', state.currentTab !== t));
+      ['ventas', 'inventario', 'escaner', 'historial'].forEach(t => {
+        if (state.currentTab === t) showEl(`tab-${t}`, 'flex');
+        else hideEl(`tab-${t}`);
+      });
       document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
         const active = btn.dataset.nav === state.currentTab;
         btn.querySelector('.nav-pill').classList.toggle('bg-[#FCD34D]', active);
@@ -1015,8 +1009,8 @@
       document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
         const active = btn.dataset.nav === state.currentTab;
         btn.className = active
-          ? 'nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-[#FCD34D] text-[#111827] transition'
-          : 'nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition';
+          ? 'nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-[#FCD34D] text-[#111827] transition cursor-pointer'
+          : 'nav-btn-desktop w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[#6B7280] hover:bg-[#F8F9FA] hover:text-[#111827] transition cursor-pointer';
       });
     }
 
@@ -1024,12 +1018,12 @@
       const cartCount = state.cart.reduce((s, i) => s + i.cantidad, 0);
       document.querySelectorAll('[data-badge="cart"]').forEach(el => {
         el.textContent = cartCount > 99 ? '99+' : String(cartCount);
-        el.classList.toggle('hidden', cartCount === 0);
+        el.style.display = cartCount === 0 ? 'none' : 'flex';
       });
       const lowCount = state.inventario.filter(p => p.stock <= p.stockMinimo).length;
       document.querySelectorAll('[data-badge="low-stock"]').forEach(el => {
         el.textContent = lowCount > 99 ? '99+' : String(lowCount);
-        el.classList.toggle('hidden', lowCount === 0);
+        el.style.display = lowCount === 0 ? 'none' : 'flex';
       });
     }
 
@@ -1078,13 +1072,15 @@
 
     function renderVentasSearchAndCatalog() {
       const query = $('ventas-search-input').value.trim().toLowerCase();
-      $('btn-clear-ventas-search').classList.toggle('hidden', !query);
+      if (query) showEl('btn-clear-ventas-search', 'flex');
+      else hideEl('btn-clear-ventas-search');
+
       const matches = query ? state.inventario.filter(p => p.nombre.toLowerCase().includes(query) || p.codigo.toLowerCase().includes(query)) : state.inventario;
 
       const mobileBox = $('ventas-search-results');
-      if (!query) { mobileBox.classList.add('hidden'); mobileBox.innerHTML = ''; }
+      if (!query) { hideEl('ventas-search-results'); mobileBox.innerHTML = ''; }
       else {
-        mobileBox.classList.remove('hidden');
+        showEl('ventas-search-results');
         mobileBox.innerHTML = matches.length === 0 ? `<p class="p-4 text-sm text-[#6B7280]">Sin resultados.</p>` : matches.slice(0, 8).map(p => `
           <button type="button" data-quick-add="${escapeHtml(p.codigo)}" class="w-full p-3 flex items-center gap-3 text-left hover:bg-[#F8F9FA]">
             ${thumbHtml(p.fotoUrl, p.nombre, 'w-11 h-11')}
@@ -1101,9 +1097,9 @@
 
       $('desktop-catalog-count').textContent = `${matches.length} productos`;
       $('desktop-catalog-grid').innerHTML = matches.length === 0
-        ? `<div class="col-span-full bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center"><p class="text-sm font-bold">Sin productos</p><p class="text-xs text-[#6B7280] mt-1">El administrador puede agregar productos en Inventario.</p></div>`
+        ? `<div class="col-span-full bg-white border border-[#E5E7EB] rounded-2xl p-8 text-center"><p class="text-sm font-bold">Sin productos</p><p class="text-xs text-[#6B7280] mt-1">Presiona Inventario 🔒 para agregar productos.</p></div>`
         : matches.map(p => `
-            <button type="button" data-quick-add="${escapeHtml(p.codigo)}" class="bg-white border border-[#E5E7EB] hover:border-[#111827] rounded-2xl p-3 text-left transition flex flex-col justify-between gap-2.5">
+            <button type="button" data-quick-add="${escapeHtml(p.codigo)}" class="bg-white border border-[#E5E7EB] hover:border-[#111827] rounded-2xl p-3 text-left transition flex flex-col justify-between gap-2.5 cursor-pointer">
               <div class="flex items-start gap-2.5">
                 ${thumbHtml(p.fotoUrl, p.nombre, 'w-12 h-12')}
                 <div class="min-w-0 flex-1">
@@ -1125,7 +1121,9 @@
       renderVentasSearchAndCatalog();
       const count = state.cart.reduce((s, i) => s + i.cantidad, 0);
       $('cart-header-title').textContent = `Carrito (${count} ${count === 1 ? 'artículo' : 'artículos'})`;
-      $('btn-clear-cart').classList.toggle('hidden', state.cart.length === 0);
+      if (state.cart.length > 0) showEl('btn-clear-cart');
+      else hideEl('btn-clear-cart');
+
       const { totalUsd, totalBs } = getCartTotals();
       $('cart-total-usd').textContent = formatUsd(totalUsd);
       $('cart-total-bs').textContent = formatBs(totalBs);
@@ -1164,7 +1162,9 @@
     // ==================== INVENTARIO ====================
     function renderInventario() {
       const q = $('inv-search-input').value.trim().toLowerCase();
-      $('btn-clear-inv-search').classList.toggle('hidden', !q);
+      if (q) showEl('btn-clear-inv-search', 'flex');
+      else hideEl('btn-clear-inv-search');
+
       const lowCount = state.inventario.filter(p => p.stock <= p.stockMinimo).length;
       $('btn-filter-all').textContent = `Todos (${state.inventario.length})`;
       $('btn-filter-low').textContent = `Stock bajo (${lowCount})`;
@@ -1191,10 +1191,10 @@
                   </div>
                 </div>
                 <div class="pt-2.5 border-t border-[#F3F4F6] flex items-center gap-2">
-                  <button type="button" data-inv-edit="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs font-bold">Editar</button>
-                  <button type="button" data-inv-stock="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs font-bold">+/- Stock</button>
-                  <button type="button" data-inv-cart="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] font-bold">+</button>
-                  <button type="button" data-inv-delete="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] font-bold">✕</button>
+                  <button type="button" data-inv-edit="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs font-bold cursor-pointer">Editar</button>
+                  <button type="button" data-inv-stock="${codeEsc}" class="flex-1 py-2.5 rounded-xl bg-[#F8F9FA] border border-[#E5E7EB] text-xs font-bold cursor-pointer">+/- Stock</button>
+                  <button type="button" data-inv-cart="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#FCD34D] font-bold cursor-pointer">+</button>
+                  <button type="button" data-inv-delete="${codeEsc}" class="w-10 h-10 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] font-bold cursor-pointer">✕</button>
                 </div>
               </div>`;
           }).join('');
@@ -1203,18 +1203,19 @@
     // ==================== ESCÁNER ====================
     function renderScannerUI() {
       const isSell = state.scannerMode === 'SEARCH_SELL';
-      $('btn-mode-sell').className = isSell ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] flex flex-col items-center gap-1' : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] flex flex-col items-center gap-1';
-      $('btn-mode-add').className = !isSell ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] flex flex-col items-center gap-1' : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] flex flex-col items-center gap-1';
-      $('scanner-form-banner').classList.toggle('hidden', !state.pendingFormDraftForScan);
+      $('btn-mode-sell').className = isSell ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] flex flex-col items-center gap-1 cursor-pointer' : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] flex flex-col items-center gap-1 cursor-pointer';
+      $('btn-mode-add').className = !isSell ? 'p-3.5 rounded-2xl border-2 border-[#111827] bg-[#FCD34D] flex flex-col items-center gap-1 cursor-pointer' : 'p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] flex flex-col items-center gap-1 cursor-pointer';
+      if (state.pendingFormDraftForScan) showEl('scanner-form-banner');
+      else hideEl('scanner-form-banner');
     }
 
     async function initScanner() {
-      if (typeof Html5Qrcode === 'undefined') { $('scanner-placeholder').classList.remove('hidden'); return; }
+      if (typeof Html5Qrcode === 'undefined') { showEl('scanner-placeholder', 'flex'); return; }
       try {
         const devices = await Html5Qrcode.getCameras();
         state.cameras = devices || [];
         if (state.cameras.length === 0) {
-          $('scanner-placeholder').classList.remove('hidden');
+          showEl('scanner-placeholder', 'flex');
           $('scanner-status-msg').textContent = 'Sin cámara detectada (Pistola USB activa)';
           $('camera-select').innerHTML = '<option value="">Sin cámara</option>';
           return;
@@ -1224,7 +1225,7 @@
         $('camera-select').innerHTML = state.cameras.map((c, i) => `<option value="${escapeHtml(c.id)}" ${c.id === state.selectedCameraId ? 'selected' : ''}>${escapeHtml(c.label || `Cámara ${i + 1}`)}</option>`).join('');
         await startScannerWithCamera(state.selectedCameraId);
       } catch {
-        $('scanner-placeholder').classList.remove('hidden');
+        showEl('scanner-placeholder', 'flex');
         $('scanner-status-msg').textContent = 'Permiso de cámara requerido.';
       }
     }
@@ -1232,7 +1233,7 @@
     async function startScannerWithCamera(cameraId) {
       await stopScanner();
       try {
-        $('scanner-placeholder').classList.add('hidden');
+        hideEl('scanner-placeholder');
         state.html5QrCode = new Html5Qrcode('qr-reader');
         await state.html5QrCode.start(
           cameraId ? { deviceId: { exact: cameraId } } : { facingMode: 'environment' },
@@ -1245,7 +1246,7 @@
           }, () => {}
         );
         state.scannerRunning = true;
-      } catch { $('scanner-placeholder').classList.remove('hidden'); }
+      } catch { showEl('scanner-placeholder', 'flex'); }
     }
 
     async function stopScanner() {
@@ -1258,7 +1259,7 @@
     function handleScannedCode(rawCode) {
       const code = String(rawCode || '').trim();
       if (!code) return;
-      $('scanner-last-read').classList.remove('hidden');
+      showEl('scanner-last-read');
       $('scanner-last-code').textContent = code;
       if (state.pendingFormDraftForScan) {
         playBeep(true);
@@ -1271,17 +1272,17 @@
       const found = state.inventario.find(p => p.codigo.toLowerCase() === code.toLowerCase());
       if (state.scannerMode === 'SEARCH_SELL') {
         if (found) { playBeep(true); addToCart(found, true); }
-        else { playBeep(false); state.unmatchedCode = code; $('unmatched-modal-msg').textContent = `El código "${code}" no existe. ¿Deseas crearlo? (Solo Admin)`; openModal('modal-unmatched'); }
+        else { playBeep(false); state.unmatchedCode = code; $('unmatched-modal-msg').textContent = `El código "${code}" no existe. ¿Deseas crearlo? (Pide clave Admin)`; showEl('modal-unmatched', 'flex'); }
       } else {
         requireAdmin(() => {
           playBeep(true);
           if (found) openProductModal(found, true);
           else openProductModal({ codigo: code, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false);
-        });
+        }, 'Ingresa la clave de Administrador para registrar un producto.');
       }
     }
 
-    // ==================== HISTORIAL (VENTAS / MOVIMIENTOS / TURNOS) ====================
+    // ==================== HISTORIAL ====================
     function renderHistorial() {
       $('btn-subtab-ventas').textContent = `Ventas (${state.ventas.length})`;
       $('btn-subtab-movimientos').textContent = `Movimientos (${state.movimientos.length})`;
@@ -1292,9 +1293,9 @@
       $('btn-subtab-movimientos').className = sub === 'movimientos' ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D]' : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]';
       $('btn-subtab-turnos').className = sub === 'turnos' ? 'py-2.5 px-3 rounded-xl text-xs font-bold bg-[#FCD34D]' : 'py-2.5 px-3 rounded-xl text-xs font-semibold text-[#6B7280]';
 
-      $('history-ventas-view').classList.toggle('hidden', sub !== 'ventas');
-      $('history-movimientos-view').classList.toggle('hidden', sub !== 'movimientos');
-      $('history-turnos-view').classList.toggle('hidden', sub !== 'turnos');
+      if (sub === 'ventas') showEl('history-ventas-view'); else hideEl('history-ventas-view');
+      if (sub === 'movimientos') showEl('history-movimientos-view'); else hideEl('history-movimientos-view');
+      if (sub === 'turnos') showEl('history-turnos-view'); else hideEl('history-turnos-view');
 
       if (state.isLoadingHistorial && state.ventas.length === 0) {
         const loader = `<div class="py-12 text-center text-xs text-[#6B7280]">Cargando historial...</div>`;
@@ -1354,13 +1355,11 @@
     }
 
     // ==================== MODALES ====================
-    function openModal(id) { $(id).classList.remove('hidden'); }
-    function closeModal(id) { $(id).classList.add('hidden'); }
-
     function openRateModal() {
       $('input-rate').value = state.config.Tasa_Cambio.toFixed(2);
       $('rate-preview-bs').textContent = formatBs(10 * state.config.Tasa_Cambio);
-      openModal('modal-rate');
+      showEl('modal-rate', 'flex');
+      setTimeout(() => $('input-rate').focus(), 60);
     }
 
     async function saveRate() {
@@ -1371,7 +1370,7 @@
       setButtonLoading($('btn-save-rate'), true, 'Guardar');
       try {
         await apiPost({ action: 'updateConfig', clave: state.adminKey, parametro: 'Tasa_Cambio', valor: val });
-        saveCache(); closeModal('modal-rate'); showToast('Tasa actualizada.');
+        saveCache(); hideEl('modal-rate'); showToast('Tasa BCV actualizada.');
       } catch (err) {
         state.config.Tasa_Cambio = prev; renderAll(); showToast(err.message, 'error');
       } finally { setButtonLoading($('btn-save-rate'), false, 'Guardar'); }
@@ -1384,7 +1383,7 @@
       $('checkout-total-usd').textContent = formatUsd(totalUsd);
       $('checkout-total-bs').textContent = formatBs(totalBs);
       renderPaymentMethods();
-      openModal('modal-checkout');
+      showEl('modal-checkout', 'flex');
     }
 
     function renderPaymentMethods() {
@@ -1411,7 +1410,7 @@
             turno: state.shift.turno || ''
           }
         });
-        state.cart = []; closeModal('modal-checkout'); renderVentas(); renderBadges();
+        state.cart = []; hideEl('modal-checkout'); renderVentas(); renderBadges();
         showToast('Venta registrada.'); loadAll(true);
       } catch (err) { showToast(err.message, 'error'); }
       finally { setButtonLoading($('btn-confirm-sale'), false, 'CONFIRMAR VENTA'); }
@@ -1424,23 +1423,30 @@
       $('product-modal-title').textContent = isEditing ? 'Editar Producto' : 'Nuevo Producto';
       $('prod-codigo').value = product?.codigo || '';
       $('prod-codigo').disabled = isEditing;
-      $('btn-scan-for-form').classList.toggle('hidden', isEditing);
+      if (isEditing) hideEl('btn-scan-for-form'); else showEl('btn-scan-for-form');
       $('prod-nombre').value = product?.nombre || '';
       $('prod-precio').value = product?.precioUsd !== undefined && product?.precioUsd !== '' ? product.precioUsd : '';
       $('prod-stock').value = product?.stock !== undefined ? product.stock : 1;
       $('prod-stock-min').value = product?.stockMinimo !== undefined ? product.stockMinimo : 5;
       $('prod-precio-bs-preview').textContent = `Equivalente: ${formatBs(toNumber($('prod-precio').value, 0) * state.config.Tasa_Cambio)}`;
       updateProductPhotoPreview();
-      openModal('modal-product');
+      showEl('modal-product', 'flex');
     }
 
     function updateProductPhotoPreview() {
       const src = state.formFotoBase64 || normalizeImageUrl(state.formFotoUrl);
       $('prod-photo-preview').src = src;
-      $('prod-photo-preview').classList.toggle('hidden', !src);
-      $('prod-photo-placeholder').classList.toggle('hidden', !!src);
-      $('btn-remove-photo').classList.toggle('hidden', !src);
-      $('prod-photo-ready-badge').classList.toggle('hidden', !state.formFotoBase64);
+      if (src) {
+        showEl('prod-photo-preview');
+        hideEl('prod-photo-placeholder');
+        showEl('btn-remove-photo');
+      } else {
+        hideEl('prod-photo-preview');
+        showEl('prod-photo-placeholder');
+        hideEl('btn-remove-photo');
+      }
+      if (state.formFotoBase64) showEl('prod-photo-ready-badge', 'inline-flex');
+      else hideEl('prod-photo-ready-badge');
     }
 
     function compressImageFile(file) {
@@ -1482,7 +1488,7 @@
       setButtonLoading($('btn-save-product'), true, 'Guardar');
       try {
         await apiPost({ action: 'saveProduct', clave: state.adminKey, producto: { codigo, nombre, precioUsd: Number(precioUsd.toFixed(2)), stock, stockMinimo, fotoUrl: state.formFotoUrl, fotoBase64: state.formFotoBase64 } });
-        closeModal('modal-product'); showToast(`Guardado: ${nombre}`); loadAll(true);
+        hideEl('modal-product'); showToast(`Guardado: ${nombre}`); loadAll(true);
       } catch (err) { showToast(err.message, 'error'); }
       finally { setButtonLoading($('btn-save-product'), false, 'Guardar'); }
     }
@@ -1491,14 +1497,14 @@
       state.activeStockProduct = product; state.stockAdjType = 'Entrada'; state.stockAdjSubtract = false;
       $('stock-modal-subtitle').textContent = `${product.nombre} · Actual: ${product.stock}`;
       $('input-stock-qty').value = '1'; $('input-stock-nota').value = '';
-      renderStockModalControls(); openModal('modal-stock');
+      renderStockModalControls(); showEl('modal-stock', 'flex');
     }
 
     function renderStockModalControls() {
       const isE = state.stockAdjType === 'Entrada';
       $('btn-stock-type-entrada').className = isE ? 'py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2.5 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
       $('btn-stock-type-ajuste').className = !isE ? 'py-2.5 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2.5 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
-      $('stock-sign-row').classList.toggle('hidden', isE);
+      if (isE) hideEl('stock-sign-row'); else showEl('stock-sign-row', 'grid');
       $('btn-stock-sign-plus').className = !state.stockAdjSubtract ? 'py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
       $('btn-stock-sign-minus').className = state.stockAdjSubtract ? 'py-2 rounded-xl border-2 border-[#111827] bg-[#FCD34D] text-xs font-bold' : 'py-2 rounded-xl border bg-[#F8F9FA] text-xs font-semibold';
       const qty = Math.abs(toInt($('input-stock-qty').value, 0));
@@ -1512,7 +1518,7 @@
       setButtonLoading($('btn-confirm-stock'), true, 'Aplicar');
       try {
         await apiPost({ action: 'adjustStock', clave: state.adminKey, codigo: p.codigo, cantidad: (state.stockAdjType === 'Ajuste' && state.stockAdjSubtract) ? -absQty : absQty, tipo: state.stockAdjType, nota: $('input-stock-nota').value.trim() });
-        closeModal('modal-stock'); showToast('Stock actualizado.'); loadAll(true);
+        hideEl('modal-stock'); showToast('Stock actualizado.'); loadAll(true);
       } catch (err) { showToast(err.message, 'error'); }
       finally { setButtonLoading($('btn-confirm-stock'), false, 'Aplicar'); }
     }
@@ -1520,7 +1526,7 @@
     function openDeleteModal(p) {
       state.activeDeleteProduct = p;
       $('delete-modal-msg').textContent = `¿Seguro que deseas eliminar "${p.nombre}"?`;
-      openModal('modal-delete');
+      showEl('modal-delete', 'flex');
     }
 
     async function confirmDelete() {
@@ -1529,7 +1535,7 @@
       try {
         await apiPost({ action: 'deleteProduct', clave: state.adminKey, codigo: p.codigo });
         state.cart = state.cart.filter(i => i.product.codigo.toLowerCase() !== p.codigo.toLowerCase());
-        closeModal('modal-delete'); showToast('Producto eliminado.'); loadAll(true);
+        hideEl('modal-delete'); showToast('Producto eliminado.'); loadAll(true);
       } catch (err) { showToast(err.message, 'error'); }
       finally { setButtonLoading($('btn-confirm-delete'), false, 'Eliminar'); }
     }
@@ -1545,7 +1551,7 @@
       if (!persona) return showToast('Escribe tu nombre para continuar.', 'error');
       state.shift = { persona, turno: state.selectedShiftOpt };
       try { sessionStorage.setItem(SHIFT_KEY, JSON.stringify(state.shift)); } catch {}
-      $('welcome-screen').classList.add('hidden');
+      hideEl('welcome-screen');
       renderShiftUI();
       showToast(`Bienvenido, ${persona} (${state.shift.turno})`);
       apiPost({ action: 'registerTurno', persona, turno: state.shift.turno, dispositivo: window.innerWidth >= 1024 ? 'PC' : 'Teléfono' }).catch(() => {});
@@ -1553,25 +1559,20 @@
 
     on('btn-change-shift-pc', 'click', openWelcomeScreen);
     on('btn-change-shift-mobile', 'click', openWelcomeScreen);
-
-    function handleAdminToggleClick() {
-      if (state.adminKey) lockAdmin();
-      else requireAdmin(() => {});
-    }
-    on('btn-admin-toggle', 'click', handleAdminToggleClick);
-    on('btn-admin-toggle-pc', 'click', handleAdminToggleClick);
+    on('btn-lock-admin-pc', 'click', lockAdmin);
+    on('btn-lock-admin-mobile', 'click', lockAdmin);
 
     on('admin-form', 'submit', async (e) => {
       e.preventDefault();
       const key = $('input-admin-key').value.trim();
       if (!key) return;
-      setButtonLoading($('btn-verify-admin'), true, 'Entrar');
+      setButtonLoading($('btn-verify-admin'), true, 'DESBLOQUEAR');
       try {
         await apiGet(`action=verifyAdmin&clave=${encodeURIComponent(key)}`);
         state.adminKey = key;
         updateAdminUI();
-        closeModal('modal-admin');
-        showToast('Modo Administrador desbloqueado.');
+        hideEl('modal-admin');
+        showToast('Acceso Administrador concedido.');
         const cb = state.pendingAdminCallback;
         state.pendingAdminCallback = null;
         if (cb) cb();
@@ -1580,19 +1581,19 @@
         showToast(err.message || 'Clave incorrecta.', 'error');
         $('input-admin-key').select();
       } finally {
-        setButtonLoading($('btn-verify-admin'), false, 'Entrar');
+        setButtonLoading($('btn-verify-admin'), false, 'DESBLOQUEAR');
       }
     });
 
     document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.nav)));
-    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
+    document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => hideEl(b.dataset.closeModal)));
 
-    on('btn-open-rate', 'click', () => requireAdmin(openRateModal));
+    on('btn-open-rate', 'click', () => requireAdmin(openRateModal, 'Ingresa tu clave de Administrador para cambiar la Tasa BCV.'));
     on('btn-refresh', 'click', () => { loadAll(false); if (state.currentTab === 'historial' && state.adminKey) loadHistorial(false); });
     on('input-rate', 'input', () => { $('rate-preview-bs').textContent = formatBs(10 * toNumber($('input-rate').value, 0)); });
     on('btn-save-rate', 'click', saveRate);
 
-    on('btn-ventas-scan', 'click', () => { state.scannerMode = 'SEARCH_SELL'; state.pendingFormDraftForScan = null; switchTab('escaner'); });
+    on('btn-ventas-scan', 'click', () => { state.scannerMode = 'SEARCH_SELL'; state.pendingFormDraftForScan = null; switchTab('escaner', true); });
     on('ventas-search-input', 'input', renderVentasSearchAndCatalog);
     on('ventas-search-input', 'keydown', (e) => {
       if (e.key === 'Enter') {
@@ -1600,7 +1601,7 @@
         const q = $('ventas-search-input').value.trim(); if (!q) return;
         const exact = state.inventario.find(p => p.codigo.toLowerCase() === q.toLowerCase());
         if (exact) { playBeep(true); addToCart(exact, true); }
-        else { playBeep(false); state.unmatchedCode = q; $('unmatched-modal-msg').textContent = `El código "${q}" no existe. ¿Deseas crearlo? (Solo Admin)`; openModal('modal-unmatched'); }
+        else { playBeep(false); state.unmatchedCode = q; $('unmatched-modal-msg').textContent = `El código "${q}" no existe. ¿Deseas crearlo? (Pide clave Admin)`; showEl('modal-unmatched', 'flex'); }
         $('ventas-search-input').value = ''; renderVentasSearchAndCatalog();
       }
     });
@@ -1620,17 +1621,17 @@
     on('payment-methods-list', 'click', (e) => { const b = e.target.closest('[data-pay-method]'); if (b) { state.selectedPaymentMethod = b.dataset.payMethod; renderPaymentMethods(); } });
     on('btn-confirm-sale', 'click', confirmSale);
 
-    on('btn-new-product', 'click', () => requireAdmin(() => openProductModal(null, false)));
+    on('btn-new-product', 'click', () => requireAdmin(() => openProductModal(null, false), 'Ingresa tu clave de Administrador para agregar un producto.'));
     on('inv-search-input', 'input', renderInventario);
     on('btn-clear-inv-search', 'click', () => { $('inv-search-input').value = ''; renderInventario(); });
     on('btn-filter-all', 'click', () => { state.invOnlyLowStock = false; renderInventario(); });
     on('btn-filter-low', 'click', () => { state.invOnlyLowStock = true; renderInventario(); });
 
     on('inventario-list', 'click', (e) => {
-      const ed = e.target.closest('[data-inv-edit]'); if (ed) { const p = state.inventario.find(x => x.codigo === ed.dataset.invEdit); if (p) requireAdmin(() => openProductModal(p, true)); return; }
-      const st = e.target.closest('[data-inv-stock]'); if (st) { const p = state.inventario.find(x => x.codigo === st.dataset.invStock); if (p) requireAdmin(() => openStockModal(p)); return; }
+      const ed = e.target.closest('[data-inv-edit]'); if (ed) { const p = state.inventario.find(x => x.codigo === ed.dataset.invEdit); if (p) requireAdmin(() => openProductModal(p, true), 'Clave de Administrador para editar producto.'); return; }
+      const st = e.target.closest('[data-inv-stock]'); if (st) { const p = state.inventario.find(x => x.codigo === st.dataset.invStock); if (p) requireAdmin(() => openStockModal(p), 'Clave de Administrador para ajustar stock.'); return; }
       const ca = e.target.closest('[data-inv-cart]'); if (ca) { const p = state.inventario.find(x => x.codigo === ca.dataset.invCart); if (p) { playBeep(true); addToCart(p, true); } return; }
-      const dl = e.target.closest('[data-inv-delete]'); if (dl) { const p = state.inventario.find(x => x.codigo === dl.dataset.invDelete); if (p) requireAdmin(() => openDeleteModal(p)); }
+      const dl = e.target.closest('[data-inv-delete]'); if (dl) { const p = state.inventario.find(x => x.codigo === dl.dataset.invDelete); if (p) requireAdmin(() => openDeleteModal(p), 'Clave de Administrador para eliminar producto.'); }
     });
 
     on('prod-codigo', 'keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); playBeep(true); $('prod-nombre').focus(); } });
@@ -1641,7 +1642,7 @@
     on('product-form', 'submit', saveProductSubmit);
     on('btn-scan-for-form', 'click', () => {
       state.pendingFormDraftForScan = { isEditing: state.editingProduct, codigo: $('prod-codigo').value.trim(), nombre: $('prod-nombre').value.trim(), precioUsd: $('prod-precio').value, stock: $('prod-stock').value, stockMinimo: $('prod-stock-min').value, fotoUrl: state.formFotoUrl, fotoBase64: state.formFotoBase64 };
-      closeModal('modal-product'); state.scannerMode = 'ADD_NEW'; switchTab('escaner');
+      hideEl('modal-product'); state.scannerMode = 'ADD_NEW'; switchTab('escaner', true);
     });
 
     on('btn-stock-type-entrada', 'click', () => { state.stockAdjType = 'Entrada'; state.stockAdjSubtract = false; renderStockModalControls(); });
@@ -1654,12 +1655,12 @@
     on('btn-confirm-delete', 'click', confirmDelete);
     on('btn-create-unmatched', 'click', () => {
       const c = state.unmatchedCode || '';
-      closeModal('modal-unmatched');
-      requireAdmin(() => openProductModal({ codigo: c, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false));
+      hideEl('modal-unmatched');
+      requireAdmin(() => openProductModal({ codigo: c, nombre: '', precioUsd: '', stock: 1, stockMinimo: 5, fotoUrl: '' }, false), 'Ingresa tu clave de Administrador para crear el producto.');
     });
 
     on('btn-mode-sell', 'click', () => { state.scannerMode = 'SEARCH_SELL'; renderScannerUI(); });
-    on('btn-mode-add', 'click', () => requireAdmin(() => { state.scannerMode = 'ADD_NEW'; renderScannerUI(); }));
+    on('btn-mode-add', 'click', () => requireAdmin(() => { state.scannerMode = 'ADD_NEW'; renderScannerUI(); }, 'Clave de Administrador para agregar productos nuevos.'));
     on('camera-select', 'change', (e) => { state.selectedCameraId = e.target.value; if (state.selectedCameraId) startScannerWithCamera(state.selectedCameraId); });
     on('btn-toggle-camera', 'click', initScanner);
     on('btn-start-camera', 'click', initScanner);
