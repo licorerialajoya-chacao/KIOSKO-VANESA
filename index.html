@@ -120,8 +120,8 @@
       </nav>
 
       <div class="p-4 border-t border-[#E5E7EB] space-y-2.5">
-        <button id="btn-lock-admin-pc" type="button" class="hidden w-full py-2.5 px-3 rounded-xl bg-[#111827] text-[#FCD34D] text-xs font-bold flex items-center justify-center gap-1.5">
-          <span>🔓 Admin activo · Bloquear</span>
+        <button id="btn-admin-toggle-pc" type="button" class="w-full py-2.5 px-3 rounded-xl bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+          <span id="btn-admin-toggle-pc-text">🔒 Entrar como Admin</span>
         </button>
         <div class="p-3 rounded-2xl bg-[#F8F9FA] border border-[#E5E7EB] space-y-1">
           <div class="flex items-center gap-2">
@@ -148,11 +148,12 @@
           </div>
 
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-lock-admin-mobile" type="button" class="hidden lg:hidden px-2.5 py-2 rounded-full bg-[#111827] text-[#FCD34D] text-[11px] font-bold">
-              🔓 Salir
+            <!-- BOTÓN VISIBLE MODO ADMIN (PC Y TELÉFONO) -->
+            <button id="btn-admin-toggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold transition cursor-pointer">
+              <span id="btn-admin-toggle-text">🔒 Modo Admin</span>
             </button>
 
-            <button id="btn-open-rate" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#FEF3C7] border border-[#F59E0B]/50 hover:bg-[#FCD34D] transition text-[#111827] cursor-pointer" title="Solo Admin">
+            <button id="btn-open-rate" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#FEF3C7] border border-[#F59E0B]/50 hover:bg-[#FCD34D] transition text-[#111827] cursor-pointer" title="Cambiar tasa (Solo Admin)">
               <span id="header-rate-text" class="font-mono-num text-xs font-bold whitespace-nowrap">Tasa: 45,00 Bs/$</span>
               <span class="admin-lock-icon text-[11px]">🔒</span>
             </button>
@@ -286,7 +287,7 @@
                       <span class="text-[11px] opacity-75">Agrega al carrito</span>
                     </button>
                     <button id="btn-mode-add" type="button" class="p-3.5 rounded-2xl border border-[#F59E0B]/50 bg-[#FEF3C7] text-[#111827] flex flex-col items-center gap-1">
-                      <span class="font-bold text-sm">Agregar Nuevo 🔒</span>
+                      <span class="font-bold text-sm">Agregar Nuevo <span class="admin-lock-icon">🔒</span></span>
                       <span class="text-[11px] opacity-75">Solo Admin</span>
                     </button>
                   </div>
@@ -561,15 +562,15 @@
       <p id="unmatched-modal-msg" class="text-sm text-[#6B7280]"></p>
       <div class="grid grid-cols-2 gap-2.5">
         <button data-close-modal="modal-unmatched" type="button" class="py-3 rounded-xl border border-[#E5E7EB] text-sm font-semibold hover:bg-[#F8F9FA]">Cerrar</button>
-        <button id="btn-create-unmatched" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold">Crear producto 🔒</button>
+        <button id="btn-create-unmatched" type="button" class="py-3 rounded-xl bg-[#FCD34D] hover:bg-[#FBBF24] text-sm font-bold">Crear producto <span class="admin-lock-icon">🔒</span></button>
       </div>
     </div>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwuU__MIggpOxNXcDe90vk_E-LY3xUDlLx4rRpPg7igDU2EKorLWSV_m-ukjwhFw7RhtQ/exec';
-    const CACHE_KEY = 'pos_kiosko_cache_v4';
-    const SHIFT_KEY = 'pos_kiosko_shift_v1';
+    const CACHE_KEY = 'pos_kiosko_cache_v5';
+    const SHIFT_KEY = 'pos_kiosko_shift_v2';
     const POLL_INTERVAL_MS = 12000;
     const FETCH_TIMEOUT_MS = 12000;
     const PAYMENT_METHODS = ['Efectivo $', 'Pago Móvil / Bs.', 'Punto de Venta', 'Pago Mixto'];
@@ -760,8 +761,25 @@
     // ==================== SEGURIDAD ADMIN ====================
     function updateAdminUI() {
       const isAdmin = !!state.adminKey;
-      $('btn-lock-admin-pc').classList.toggle('hidden', !isAdmin);
-      $('btn-lock-admin-mobile').classList.toggle('hidden', !isAdmin);
+
+      const btnTop = $('btn-admin-toggle');
+      const textTop = $('btn-admin-toggle-text');
+      if (btnTop && textTop) {
+        textTop.textContent = isAdmin ? '🔓 Admin (Salir)' : '🔒 Modo Admin';
+        btnTop.className = isAdmin
+          ? 'inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#065F46] hover:bg-[#047857] text-white text-xs font-bold transition cursor-pointer'
+          : 'inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold transition cursor-pointer';
+      }
+
+      const btnPc = $('btn-admin-toggle-pc');
+      const textPc = $('btn-admin-toggle-pc-text');
+      if (btnPc && textPc) {
+        textPc.textContent = isAdmin ? '🔓 Admin Activo · Bloquear' : '🔒 Entrar como Admin';
+        btnPc.className = isAdmin
+          ? 'w-full py-2.5 px-3 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer'
+          : 'w-full py-2.5 px-3 rounded-xl bg-[#111827] hover:bg-[#374151] text-[#FCD34D] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer';
+      }
+
       document.querySelectorAll('.admin-lock-icon').forEach(el => {
         el.textContent = isAdmin ? '🔓' : '🔒';
       });
@@ -1535,8 +1553,13 @@
 
     on('btn-change-shift-pc', 'click', openWelcomeScreen);
     on('btn-change-shift-mobile', 'click', openWelcomeScreen);
-    on('btn-lock-admin-pc', 'click', lockAdmin);
-    on('btn-lock-admin-mobile', 'click', lockAdmin);
+
+    function handleAdminToggleClick() {
+      if (state.adminKey) lockAdmin();
+      else requireAdmin(() => {});
+    }
+    on('btn-admin-toggle', 'click', handleAdminToggleClick);
+    on('btn-admin-toggle-pc', 'click', handleAdminToggleClick);
 
     on('admin-form', 'submit', async (e) => {
       e.preventDefault();
